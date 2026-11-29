@@ -11,7 +11,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.AddField(
-            model_name='user',
+            model_name='clubuser',
             name='role',
             field=models.CharField(choices=[('admin', 'Admin'), ('guest', 'Guest'), ('owner', 'Owner')], default='guest', max_length=10),
         ),

@@ -32,6 +32,7 @@ class ClubUser(AbstractUser, AbstractBaseModel):
         GUEST = "guest"
         OWNER = "owner"
 
+    email = EmailField()
     phone_number = CharField(max_length=20, blank=True)
     address = CharField(max_length=255, blank=True)
     role = CharField(
