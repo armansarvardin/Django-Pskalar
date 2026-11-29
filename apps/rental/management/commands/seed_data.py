@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from apps.auths.models import User
+from apps.auths.models import ClubUser
 from apps.rental.models import Console, ConsolePrice, Rental, RentalItem
 from apps.finance.models import Invoice, Payment
 
@@ -101,7 +101,7 @@ class Command(BaseCommand):
             Rental.objects.all().delete()
             ConsolePrice.objects.all().delete()
             Console.objects.all().delete()
-            User.objects.filter(is_superuser=False).delete()
+            ClubUser.objects.filter(is_superuser=False).delete()
 
         now = timezone.now()
 
@@ -110,7 +110,7 @@ class Command(BaseCommand):
         users = []
         for i, (first, last) in enumerate(zip(FIRST_NAMES, LAST_NAMES)):
             username = f'{first.lower()}.{last.lower()}'
-            user, created = User.objects.get_or_create(
+            user, created = ClubUser.objects.get_or_create(
                 username=username,
                 defaults={
                     'first_name': first,
@@ -401,7 +401,7 @@ class Command(BaseCommand):
         # ── Summary ──────────────────────────────────────
         self.stdout.write('')
         self.stdout.write(self.style.SUCCESS('Done! Database seeded:'))
-        self.stdout.write(f'  Users:          {User.objects.filter(is_superuser=False).count()}')
+        self.stdout.write(f'  Users:          {ClubUser.objects.filter(is_superuser=False).count()}')
         self.stdout.write(f'  Consoles:       {Console.objects.count()}')
         self.stdout.write(f'  Console Prices: {ConsolePrice.objects.count()}')
         self.stdout.write(f'  Rentals:        {Rental.objects.count()}')

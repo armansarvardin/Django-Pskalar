@@ -4,7 +4,7 @@ from typing import Any
 from django.contrib.auth.hashers import make_password
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 
-from apps.auths.models import User
+from apps.auths.models import ClubUser
 
 
 class Command(BaseCommand):
@@ -51,30 +51,30 @@ class Command(BaseCommand):
                 f"--password must be at least {self.MIN_PASSWORD_LEN} characters"
             )
 
-        users: list[User] = self.__create_users(password)
+        users: list[ClubUser] = self.__create_users(password)
 
         if users:
             self.stdout.write(self.style.SUCCESS(f"Created {len(users)} users."))
         else:
             self.stdout.write(self.style.WARNING("Nothing new to create."))
 
-    def __create_users(self, password: str) -> list[User]:
+    def __create_users(self, password: str) -> list[ClubUser]:
         """Create users that don't exist yet. Skip known usernames."""
         # Usernames are unique across soft-deleted users too, so check all of them.
         used_usernames: set[str] = set(
-            User.objects.values_list("username", flat=True)
+            ClubUser.objects.values_list("username", flat=True)
         )
         # Hash once instead of per user: hashing is slow on purpose.
         hashed_password: str = make_password(password)
 
-        new_users: list[User] = []
+        new_users: list[ClubUser] = []
         for first_name, last_name in self.PEOPLE:
             username: str = f"{first_name.lower()}.{last_name.lower()}"
             if username in used_usernames:
                 continue
             used_usernames.add(username)
             new_users.append(
-                User(
+                ClubUser(
                     username=username,
                     first_name=first_name,
                     last_name=last_name,
@@ -85,5 +85,5 @@ class Command(BaseCommand):
                 )
             )
 
-        User.objects.bulk_create(new_users)
+        ClubUser.objects.bulk_create(new_users)
         return new_users

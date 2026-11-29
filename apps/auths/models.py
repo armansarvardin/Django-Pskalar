@@ -7,8 +7,8 @@ from django.db.models.enums import TextChoices
 
 from apps.abstracts.models import AbstractBaseModel
 
-class CustomUserManager(BaseUserManager['User']):
-    def create_user(self, email: str, password: str | None, **extra_fields: Any) -> 'User':
+class CustomUserManager(BaseUserManager['ClubUser']):
+    def create_user(self, email: str, password: str | None, **extra_fields: Any) -> 'ClubUser':
         if not email:
             raise ValueError("Email is not given")
         user = self.model(self.normalize_email(email).lower(), **extra_fields)
@@ -16,8 +16,8 @@ class CustomUserManager(BaseUserManager['User']):
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email: str, password: str | None, **extra_fields: Any) -> 'User':
-        extra_fields.setdefault('role', User.UserRole.OWNER)
+    def create_superuser(self, email: str, password: str | None, **extra_fields: Any) -> 'ClubUser':
+        extra_fields.setdefault('role', ClubUser.UserRole.OWNER)
         extra_fields.setdefault('is_superuser', True)
         extra_fields.setdefault('is_staff', True)
         if not extra_fields['is_staff'] or not extra_fields['is_superuser']:
@@ -25,7 +25,7 @@ class CustomUserManager(BaseUserManager['User']):
         return self.create_superuser(email, password,  **extra_fields)
 
 
-class User(AbstractUser, AbstractBaseModel):
+class ClubUser(AbstractUser, AbstractBaseModel):
     """Custom user model extending Django's AbstractUser with soft-delete."""
     class UserRole(TextChoices):
         ADMIN = "admin"

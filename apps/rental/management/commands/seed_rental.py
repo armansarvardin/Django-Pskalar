@@ -8,7 +8,7 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 from django.utils import timezone
 
-from apps.auths.models import User
+from apps.auths.models import ClubUser
 from apps.rental.models import Console, ConsolePrice, Rental, RentalItem
 
 
@@ -162,8 +162,8 @@ class Command(BaseCommand):
         if not prices:
             raise CommandError("No available consoles with prices to rent.")
 
-        customers: list[User] = list(
-            User.objects.filter(deleted_at__isnull=True, is_staff=False)
+        customers: list[ClubUser] = list(
+            ClubUser.objects.filter(deleted_at__isnull=True, is_staff=False)
         )
         now: datetime = timezone.now()
 
