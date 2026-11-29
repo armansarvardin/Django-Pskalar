@@ -109,13 +109,12 @@ class Command(BaseCommand):
         self.stdout.write('Creating users...')
         users = []
         for i, (first, last) in enumerate(zip(FIRST_NAMES, LAST_NAMES)):
-            username = f'{first.lower()}.{last.lower()}'
+            email = f'{first.lower()}.{last.lower()}@example.com'
             user, created = ClubUser.objects.get_or_create(
-                username=username,
+                email=email,
                 defaults={
                     'first_name': first,
                     'last_name': last,
-                    'email': f'{username}@example.com',
                     'phone_number': random_phone(),
                     'address': random.choice(ADDRESSES),
                 },

@@ -12,7 +12,7 @@ User = get_user_model()
 
 class InvoiceModelTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='customer', password='pass')
+        self.user = User.objects.create_user(email='customer@example.com', password='pass')
         self.now = timezone.now()
         self.rental = Rental.objects.create(
             customer=self.user,
@@ -55,7 +55,7 @@ class InvoiceModelTests(TestCase):
 
 class PaymentModelTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='payer', password='pass')
+        self.user = User.objects.create_user(email='payer@example.com', password='pass')
         self.now = timezone.now()
         self.rental = Rental.objects.create(
             customer=self.user,
@@ -89,7 +89,7 @@ class PaymentModelTests(TestCase):
 class FinanceAdminTests(TestCase):
     def setUp(self):
         self.superuser = User.objects.create_superuser(
-            username='admin', password='admin123',
+            email='admin@example.com', password='admin123',
         )
         self.client.force_login(self.superuser)
 
@@ -104,7 +104,7 @@ class FinanceAdminTests(TestCase):
 
 class FinanceAPITests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='apiuser', password='pass')
+        self.user = User.objects.create_user(email='apiuser@example.com', password='pass')
         self.client.force_login(self.user)
 
     def test_list_invoices(self):
@@ -118,4 +118,4 @@ class FinanceAPITests(TestCase):
     def test_unauthenticated_access_denied(self):
         self.client.logout()
         response = self.client.get('/api/v1/finance/invoices/')
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 401)

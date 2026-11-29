@@ -38,7 +38,7 @@ class RentalAdmin(ModelAdmin):
     list_display = ('pk', 'display_customer', 'status', 'start_at', 'end_at', 'deposit_amount')
     list_filter = ('status',)
     search_fields = (
-        'customer__username', 'customer__first_name', 'customer__last_name',
+        'customer__email', 'customer__first_name', 'customer__last_name',
         'customer_name', 'customer_phone',
     )
     ordering = ('-start_at',)

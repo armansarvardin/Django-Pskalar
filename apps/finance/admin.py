@@ -15,7 +15,7 @@ class PaymentInline(TabularInline):
 class InvoiceAdmin(ModelAdmin):
     list_display = ('pk', 'display_customer', 'rental', 'status', 'total_amount', 'issued_at', 'due_at')
     list_filter = ('status',)
-    search_fields = ('customer__username', 'customer__first_name', 'customer__last_name', 'customer_name')
+    search_fields = ('customer__email', 'customer__first_name', 'customer__last_name', 'customer_name')
     ordering = ('-created_at',)
     readonly_fields = ('created_at', 'updated_at')
     inlines = [PaymentInline]

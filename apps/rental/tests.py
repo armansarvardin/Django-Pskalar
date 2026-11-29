@@ -69,7 +69,7 @@ class ConsolePriceTests(TestCase):
 
 class RentalModelTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='renter', password='pass')
+        self.user = User.objects.create_user(email='renter@example.com', password='pass')
         self.console = Console.objects.create(
             name='PS5', platform=Console.Platform.PS5, serial_number='SN-200',
         )
@@ -145,7 +145,7 @@ class RentalModelTests(TestCase):
 class RentalAdminTests(TestCase):
     def setUp(self):
         self.superuser = User.objects.create_superuser(
-            username='admin', password='admin123',
+            email='admin@example.com', password='admin123',
         )
         self.client.force_login(self.superuser)
 
@@ -168,7 +168,7 @@ class RentalAdminTests(TestCase):
 
 class RentalAPITests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='apiuser', password='pass')
+        self.user = User.objects.create_user(email='apiuser@example.com', password='pass')
         self.client.force_login(self.user)
 
     def test_list_consoles(self):
@@ -191,4 +191,4 @@ class RentalAPITests(TestCase):
     def test_unauthenticated_access_denied(self):
         self.client.logout()
         response = self.client.get('/api/v1/rental/consoles/')
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 401)

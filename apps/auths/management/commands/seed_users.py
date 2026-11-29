@@ -59,26 +59,23 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING("Nothing new to create."))
 
     def __create_users(self, password: str) -> list[ClubUser]:
-        """Create users that don't exist yet. Skip known usernames."""
-        # Usernames are unique across soft-deleted users too, so check all of them.
-        used_usernames: set[str] = set(
-            ClubUser.objects.values_list("username", flat=True)
+        """Create users that don't exist yet. Skip known emails."""
+        used_emails: set[str] = set(
+            ClubUser.objects.values_list("email", flat=True)
         )
-        # Hash once instead of per user: hashing is slow on purpose.
         hashed_password: str = make_password(password)
 
         new_users: list[ClubUser] = []
         for first_name, last_name in self.PEOPLE:
-            username: str = f"{first_name.lower()}.{last_name.lower()}"
-            if username in used_usernames:
+            email: str = f"{first_name.lower()}.{last_name.lower()}@example.com"
+            if email in used_emails:
                 continue
-            used_usernames.add(username)
+            used_emails.add(email)
             new_users.append(
                 ClubUser(
-                    username=username,
                     first_name=first_name,
                     last_name=last_name,
-                    email=f"{username}@example.com",
+                    email=email,
                     phone_number=f"+99890{random.randint(1000000, 9999999)}",
                     address=random.choice(self.ADDRESSES),
                     password=hashed_password,
