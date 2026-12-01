@@ -62,5 +62,5 @@ class LoginSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClubUser
-        fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'address', 'role']
+        fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'address', 'role', 'preferred_language']
         read_only_fields = ('id', 'email', 'role')

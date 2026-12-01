@@ -10,7 +10,7 @@ from apps.rental.views import (
 router = DefaultRouter()
 router.register(r'consoles', ConsoleViewSet)
 router.register(r'console-prices', ConsolePriceViewSet)
-router.register(r'rentals', RentalViewSet)
+router.register(r'rentals', RentalViewSet, basename='rental')
 router.register(r'rental-items', RentalItemViewSet)
 
 urlpatterns = router.urls

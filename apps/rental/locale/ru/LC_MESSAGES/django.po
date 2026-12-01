@@ -1,0 +1,245 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pskalar Rental\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14) ? 2 : 3);\n"
+
+msgid "Preferred language"
+msgstr "Предпочитаемый язык"
+
+msgid "Console rentals"
+msgstr "Прокат консолей"
+
+msgid "Only a pending reservation can be changed."
+msgstr "Изменить состав можно только у брони, которая ожидает выдачи."
+
+msgid "A console is not available"
+msgstr "Консоль недоступна"
+
+msgid "A console is already booked"
+msgstr "Консоль уже забронирована"
+
+msgid "The tariff is not available"
+msgstr "Тариф недоступен"
+
+msgid "A console can only be included once"
+msgstr "Одну консоль можно добавить только один раз"
+
+msgid "The total deposit is invalid"
+msgstr "Некорректная сумма залога"
+
+msgid "Pickup is outside the reservation period."
+msgstr "Сейчас нельзя выдать консоль: проверьте период брони."
+
+msgid "The reservation has no consoles."
+msgstr "В брони нет консолей."
+
+msgid "Only an active rental can be returned."
+msgstr "Оформить возврат можно только для активной аренды."
+
+msgid "Too many requests. Please try again later."
+msgstr "Слишком много запросов. Попробуйте позже."
+
+msgid "Available"
+msgstr "Доступна"
+
+msgid "In maintenance"
+msgstr "На обслуживании"
+
+msgid "Retired"
+msgstr "Списана"
+
+msgid "Taken"
+msgstr "Выдана"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Platform"
+msgstr "Платформа"
+
+msgid "Serial number"
+msgstr "Серийный номер"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Deposit"
+msgstr "Залог"
+
+msgid "Included controllers"
+msgstr "Геймпады в комплекте"
+
+msgid "Notes"
+msgstr "Примечания"
+
+msgid "Console"
+msgstr "Консоль"
+
+msgid "Consoles"
+msgstr "Консоли"
+
+msgid "Duration in minutes"
+msgstr "Длительность в минутах"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Tariff is active"
+msgstr "Тариф действует"
+
+msgid "Tariff"
+msgstr "Тариф"
+
+msgid "Tariffs"
+msgstr "Тарифы"
+
+msgid "Pending"
+msgstr "Ожидает выдачи"
+
+msgid "Active"
+msgstr "Действует"
+
+msgid "Completed"
+msgstr "Завершена"
+
+msgid "Canceled"
+msgstr "Отменена"
+
+msgid "Customer"
+msgstr "Клиент"
+
+msgid "Start time"
+msgstr "Начало аренды"
+
+msgid "End time"
+msgstr "Окончание аренды"
+
+msgid "Returned at"
+msgstr "Время возврата"
+
+msgid "Delivery address"
+msgstr "Адрес доставки"
+
+msgid "Total deposit"
+msgstr "Общая сумма залога"
+
+msgid "Rental"
+msgstr "Аренда"
+
+msgid "Rentals"
+msgstr "Заказы на аренду"
+
+msgid "End date must be after start date"
+msgstr "Окончание аренды должно быть позже начала"
+
+msgid "Return cannot be before start"
+msgstr "Возврат не может быть раньше начала аренды"
+
+msgid "Minutes per unit"
+msgstr "Минут в тарифном блоке"
+
+msgid "Unit price"
+msgstr "Цена тарифного блока"
+
+msgid "Condition notes"
+msgstr "Заметки о состоянии"
+
+msgid "Rental item"
+msgstr "Позиция аренды"
+
+msgid "Rental items"
+msgstr "Позиции аренды"
+
+#, python-format
+msgid "%(console)s in rental %(id)s"
+msgstr "%(console)s в аренде №%(id)s"
+
+msgid "The tariff belongs to another console"
+msgstr "Тариф относится к другой консоли"
+
+msgid "Use the rental endpoint to hand out a console."
+msgstr "Оформите аренду, чтобы выдать консоль."
+
+msgid "This console has an open rental."
+msgstr "У этой консоли есть незакрытая аренда."
+
+msgid "Provide catalog notes in all three languages."
+msgstr "Заполните примечания каталога на всех трёх языках."
+
+msgid "A tariff cannot be moved to another console."
+msgstr "Нельзя перенести тариф на другую консоль."
+
+msgid "End date must be in the future"
+msgstr "Окончание аренды должно быть в будущем"
+
+msgid "Start date must be in the future."
+msgstr "Начало брони должно быть в будущем."
+
+msgid "Rental confirmation"
+msgstr "Подтверждение аренды"
+
+#, python-format
+msgid "Rental #%(id)s is confirmed until %(end)s."
+msgstr "Аренда №%(id)s подтверждена до %(end)s."
+
+msgid "Rental receipt"
+msgstr "Квитанция за аренду"
+
+#, python-format
+msgid "Rental #%(id)s returned. Total: %(total)s KZT."
+msgstr "Возврат по аренде №%(id)s оформлен. Итого: %(total)s тг."
+
+msgid "The database is busy. Please retry."
+msgstr "База данных занята. Повторите запрос."
+
+msgid "These values conflict with an existing record."
+msgstr "Эти данные конфликтуют с существующей записью."
+
+msgid "A closed rental cannot be edited."
+msgstr "Закрытую аренду нельзя изменить."
+
+msgid "Record the return before deleting an active rental."
+msgstr "Перед удалением активной аренды оформите возврат."
+
+msgid "Delete the reservation to remove its last console."
+msgstr "Чтобы убрать последнюю консоль, удалите саму бронь."
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Kazakh"
+msgstr "Казахский"
+
+msgid "Customer name"
+msgstr "Имя клиента"
+
+msgid "Customer phone"
+msgstr "Телефон клиента"
+
+msgid "Walk-in customer name"
+msgstr "Имя клиента без учётной записи"
+
+msgid "Walk-in customer phone"
+msgstr "Телефон клиента без учётной записи"
+
+msgid "Walk-in"
+msgstr "Без регистрации"
+
+msgid "Registered Customer"
+msgstr "Зарегистрированный клиент"
+
+msgid "Walk-in Customer"
+msgstr "Клиент без регистрации"
+
+msgid "Billing"
+msgstr "Расчёт стоимости"
+
+msgid "Timestamps"
+msgstr "Даты создания и изменения"

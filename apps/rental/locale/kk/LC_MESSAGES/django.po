@@ -1,0 +1,245 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pskalar Rental\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "Preferred language"
+msgstr "Таңдаулы тіл"
+
+msgid "Console rentals"
+msgstr "Консольдерді жалға беру"
+
+msgid "Only a pending reservation can be changed."
+msgstr "Құрамын тек берілуін күтіп тұрған броньда өзгертуге болады."
+
+msgid "A console is not available"
+msgstr "Консоль қолжетімсіз"
+
+msgid "A console is already booked"
+msgstr "Консоль брондалған"
+
+msgid "The tariff is not available"
+msgstr "Тариф қолжетімсіз"
+
+msgid "A console can only be included once"
+msgstr "Бір консольді тек бір рет қосуға болады"
+
+msgid "The total deposit is invalid"
+msgstr "Кепіл сомасы жарамсыз"
+
+msgid "Pickup is outside the reservation period."
+msgstr "Консольді қазір беруге болмайды: бронь мерзімін тексеріңіз."
+
+msgid "The reservation has no consoles."
+msgstr "Броньда консоль жоқ."
+
+msgid "Only an active rental can be returned."
+msgstr "Тек белсенді жалға алуды аяқтап, консольді қайтаруға болады."
+
+msgid "Too many requests. Please try again later."
+msgstr "Сұрау тым көп. Кейінірек қайталап көріңіз."
+
+msgid "Available"
+msgstr "Қолжетімді"
+
+msgid "In maintenance"
+msgstr "Қызмет көрсетілуде"
+
+msgid "Retired"
+msgstr "Есептен шығарылған"
+
+msgid "Taken"
+msgstr "Жалға берілген"
+
+msgid "Name"
+msgstr "Атауы"
+
+msgid "Platform"
+msgstr "Платформа"
+
+msgid "Serial number"
+msgstr "Сериялық нөмір"
+
+msgid "Status"
+msgstr "Күйі"
+
+msgid "Deposit"
+msgstr "Кепіл"
+
+msgid "Included controllers"
+msgstr "Жиынтықтағы геймпадтар"
+
+msgid "Notes"
+msgstr "Ескертпелер"
+
+msgid "Console"
+msgstr "Консоль"
+
+msgid "Consoles"
+msgstr "Консольдер"
+
+msgid "Duration in minutes"
+msgstr "Ұзақтығы (минут)"
+
+msgid "Price"
+msgstr "Бағасы"
+
+msgid "Tariff is active"
+msgstr "Тариф қолданыста"
+
+msgid "Tariff"
+msgstr "Тариф"
+
+msgid "Tariffs"
+msgstr "Тарифтер"
+
+msgid "Pending"
+msgstr "Берілуін күтуде"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Canceled"
+msgstr "Бас тартылды"
+
+msgid "Customer"
+msgstr "Клиент"
+
+msgid "Start time"
+msgstr "Жалдаудың басталуы"
+
+msgid "End time"
+msgstr "Жалдаудың аяқталуы"
+
+msgid "Returned at"
+msgstr "Қайтарылған уақыты"
+
+msgid "Delivery address"
+msgstr "Жеткізу мекенжайы"
+
+msgid "Total deposit"
+msgstr "Жалпы кепіл сомасы"
+
+msgid "Rental"
+msgstr "Жалға алу"
+
+msgid "Rentals"
+msgstr "Жалға алу тапсырыстары"
+
+msgid "End date must be after start date"
+msgstr "Жалдаудың аяқталу уақыты басталу уақытынан кейін болуы керек"
+
+msgid "Return cannot be before start"
+msgstr "Қайтару уақыты жалдау басталғанға дейін болмауы керек"
+
+msgid "Minutes per unit"
+msgstr "Тариф бірлігіндегі минут саны"
+
+msgid "Unit price"
+msgstr "Тариф бірлігінің бағасы"
+
+msgid "Condition notes"
+msgstr "Жай-күйі туралы ескертпелер"
+
+msgid "Rental item"
+msgstr "Жалға алу тармағы"
+
+msgid "Rental items"
+msgstr "Жалға алу тармақтары"
+
+#, python-format
+msgid "%(console)s in rental %(id)s"
+msgstr "№%(id)s жалға алу тапсырысындағы %(console)s"
+
+msgid "The tariff belongs to another console"
+msgstr "Тариф басқа консольге тиесілі"
+
+msgid "Use the rental endpoint to hand out a console."
+msgstr "Консольді беру үшін жалға алуды рәсімдеңіз."
+
+msgid "This console has an open rental."
+msgstr "Бұл консоль бойынша аяқталмаған жалдау бар."
+
+msgid "Provide catalog notes in all three languages."
+msgstr "Каталог ескертпелерін үш тілде де толтырыңыз."
+
+msgid "A tariff cannot be moved to another console."
+msgstr "Тарифті басқа консольге көшіруге болмайды."
+
+msgid "End date must be in the future"
+msgstr "Жалдаудың аяқталу уақыты болашақта болуы керек"
+
+msgid "Start date must be in the future."
+msgstr "Броньның басталу уақыты болашақта болуы керек."
+
+msgid "Rental confirmation"
+msgstr "Жалға алуды растау"
+
+#, python-format
+msgid "Rental #%(id)s is confirmed until %(end)s."
+msgstr "№%(id)s жалға алу тапсырысы %(end)s дейін расталды."
+
+msgid "Rental receipt"
+msgstr "Жалдау түбіртегі"
+
+#, python-format
+msgid "Rental #%(id)s returned. Total: %(total)s KZT."
+msgstr "№%(id)s тапсырыс бойынша консоль қайтарылды. Барлығы: %(total)s тг."
+
+msgid "The database is busy. Please retry."
+msgstr "Дерекқор бос емес. Сұрауды қайталаңыз."
+
+msgid "These values conflict with an existing record."
+msgstr "Бұл деректер бар жазбаға қайшы келеді."
+
+msgid "A closed rental cannot be edited."
+msgstr "Аяқталған жалға алу тапсырысын өзгертуге болмайды."
+
+msgid "Record the return before deleting an active rental."
+msgstr "Белсенді жалға алу тапсырысын өшірмес бұрын қайтаруды рәсімдеңіз."
+
+msgid "Delete the reservation to remove its last console."
+msgstr "Соңғы консольді алып тастау үшін броньды өшіріңіз."
+
+msgid "English"
+msgstr "Ағылшын тілі"
+
+msgid "Russian"
+msgstr "Орыс тілі"
+
+msgid "Kazakh"
+msgstr "Қазақ тілі"
+
+msgid "Customer name"
+msgstr "Клиенттің аты"
+
+msgid "Customer phone"
+msgstr "Клиенттің телефоны"
+
+msgid "Walk-in customer name"
+msgstr "Тіркелмеген клиенттің аты"
+
+msgid "Walk-in customer phone"
+msgstr "Тіркелмеген клиенттің телефоны"
+
+msgid "Walk-in"
+msgstr "Тіркелмеген"
+
+msgid "Registered Customer"
+msgstr "Тіркелген клиент"
+
+msgid "Walk-in Customer"
+msgstr "Тіркелмеген клиент"
+
+msgid "Billing"
+msgstr "Төлемді есептеу"
+
+msgid "Timestamps"
+msgstr "Жасалған және өзгертілген уақыт"

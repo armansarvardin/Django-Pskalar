@@ -175,12 +175,17 @@ class RentalAPITests(TestCase):
         response = self.client.get('/api/v1/rental/consoles/')
         self.assertEqual(response.status_code, 200)
 
-    def test_create_console(self):
-        response = self.client.post('/api/v1/rental/consoles/', {
-            'name': 'PS5 Test',
+    def test_only_staff_can_create_console(self):
+        payload = {
+            'name_en': 'Studio', 'name_ru': 'Студия', 'name_kk': 'Студия',
             'platform': Console.Platform.PS5,
             'serial_number': 'SN-API-001',
-        })
+        }
+        url = '/api/v1/rental/consoles/'
+        self.assertEqual(self.client.post(url, payload).status_code, 403)
+        self.user.is_staff = True
+        self.user.save(update_fields=['is_staff'])
+        response = self.client.post(url, payload)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(Console.objects.count(), 1)
 
