@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
 
 from apps.rental.models import Console, ConsolePrice, Rental, RentalItem
@@ -45,18 +46,18 @@ class RentalAdmin(ModelAdmin):
     readonly_fields = ('created_at', 'updated_at')
     fieldsets = (
         (None, {'fields': ('status', 'start_at', 'end_at', 'returned_at', 'notes')}),
-        ('Registered Customer', {'fields': ('customer',)}),
-        ('Walk-in Customer', {'fields': ('customer_name', 'customer_phone')}),
-        ('Billing', {'fields': ('delivery_address', 'deposit_amount')}),
-        ('Timestamps', {'fields': ('created_at', 'updated_at')}),
+        (_('Registered Customer'), {'fields': ('customer',)}),
+        (_('Walk-in Customer'), {'fields': ('customer_name', 'customer_phone')}),
+        (_('Billing'), {'fields': ('delivery_address', 'deposit_amount')}),
+        (_('Timestamps'), {'fields': ('created_at', 'updated_at')}),
     )
     inlines = [RentalItemInline]
 
-    @admin.display(description='Customer')
+    @admin.display(description=_('Customer'))
     def display_customer(self, obj):
         if obj.customer:
             return str(obj.customer)
-        return obj.customer_name or 'Walk-in'
+        return obj.customer_name or _('Walk-in')
 
 
 @admin.register(RentalItem)

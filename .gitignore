@@ -16,6 +16,8 @@ ENV/
 # Django
 *.log
 *.pot
+*.mo
+celerybeat-schedule*
 db.sqlite3
 db.sqlite3-journal
 /media/

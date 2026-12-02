@@ -1,10 +1,12 @@
 from typing import Any
 
+from django.conf import settings
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db.models import CharField, EmailField
 from django.db.models.enums import TextChoices
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.abstracts.models import AbstractBaseModel
 
@@ -42,6 +44,9 @@ class ClubUser(AbstractUser, AbstractBaseModel):
     email = EmailField(unique=True)
     phone_number = CharField(max_length=20, blank=True)
     address = CharField(max_length=255, blank=True)
+    preferred_language = CharField(
+        max_length=10, choices=settings.LANGUAGES, default='en', verbose_name=_('Preferred language'),
+    )
     role = CharField(
         max_length=10,
         choices=UserRole,
