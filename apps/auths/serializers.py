@@ -1,12 +1,17 @@
 from typing import Any
 
 from django.contrib.auth import password_validation
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import IntegrityError, transaction
 from rest_framework import serializers
+from rest_framework.exceptions import AuthenticationFailed
 
 from apps.auths.models import ClubUser
 
 EMAIL_TAKEN_MESSAGE = "The given email is already taken in our system"
 INVALID_CREDENTIALS_ERROR = "Credentials for the user are wrong"
+WRONG_PASSWORD_ERROR = "The current password is wrong"
+SAME_PASSWORD_ERROR = "The new password must differ from the current one"
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -17,6 +22,9 @@ class RegisterSerializer(serializers.ModelSerializer):
             'email',
             'first_name',
             'last_name',
+            'phone_number',
+            'address',
+            'preferred_language',
             'password',
         ]
         read_only_fields = ('id',)
@@ -39,7 +47,12 @@ class RegisterSerializer(serializers.ModelSerializer):
         return attrs
 
     def create(self, validated_data: dict[str, Any]) -> ClubUser:
-        return ClubUser.objects.create_user(**validated_data)
+        # Two requests with the same email can both pass validate_email; the unique index stops the second one.
+        try:
+            with transaction.atomic():
+                return ClubUser.objects.create_user(**validated_data)
+        except IntegrityError as error:
+            raise serializers.ValidationError({'email': [EMAIL_TAKEN_MESSAGE]}) from error
 
 
 class LoginSerializer(serializers.Serializer):
@@ -48,15 +61,53 @@ class LoginSerializer(serializers.Serializer):
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         user = ClubUser.objects.filter(email=attrs['email'].lower()).first()
-        if (
-            user is None
-            or not user.is_active
-            or user.deleted_at is not None
-            or not user.check_password(attrs['password'])
-        ):
-            raise serializers.ValidationError(INVALID_CREDENTIALS_ERROR)
+        if user is None:
+            # Hash anyway so an unknown email takes as long as a wrong password.
+            ClubUser().set_password(attrs['password'])
+            raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
+        if not user.check_password(attrs['password']) or not user.is_active or user.deleted_at is not None:
+            raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
         attrs['user'] = user
         return attrs
+
+
+class LogoutSerializer(serializers.Serializer):
+    refresh = serializers.CharField()
+
+
+class CurrentPasswordSerializer(serializers.Serializer):
+    """Confirms a sensitive action with the user's current password."""
+    password = serializers.CharField(write_only=True)
+
+    def validate_password(self, value: str) -> str:
+        if not self.context['request'].user.check_password(value):
+            raise serializers.ValidationError(WRONG_PASSWORD_ERROR)
+        return value
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+
+    def validate_old_password(self, value: str) -> str:
+        if not self.context['request'].user.check_password(value):
+            raise serializers.ValidationError(WRONG_PASSWORD_ERROR)
+        return value
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if attrs['old_password'] == attrs['new_password']:
+            raise serializers.ValidationError({'new_password': [SAME_PASSWORD_ERROR]})
+        try:
+            password_validation.validate_password(attrs['new_password'], self.context['request'].user)
+        except DjangoValidationError as error:
+            raise serializers.ValidationError({'new_password': list(error.messages)}) from error
+        return attrs
+
+    def save(self, **kwargs: Any) -> ClubUser:
+        user: ClubUser = self.context['request'].user
+        user.set_password(self.validated_data['new_password'])
+        user.save(update_fields=['password', 'updated_at'])
+        return user
 
 
 class UserSerializer(serializers.ModelSerializer):

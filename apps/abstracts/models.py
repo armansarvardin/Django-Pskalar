@@ -1,9 +1,30 @@
 # Python modules
-from typing import Any, overload
+from typing import Any, Self
 
 # Django modules
-from django.db.models import Model, DateTimeField
+from django.db.models import DateTimeField, Model, QuerySet
 from django.utils import timezone as django_timezone
+
+
+class SoftDeleteQuerySet(QuerySet):
+    """QuerySet with explicit soft-delete helpers.
+
+    QuerySet.delete() stays a real DELETE on purpose: seed commands
+    (seed_data --flush) rely on it to wipe tables.
+    """
+
+    def alive(self) -> Self:
+        """Rows that are not soft-deleted."""
+        return self.filter(deleted_at__isnull=True)
+
+    def deleted(self) -> Self:
+        """Rows that are soft-deleted."""
+        return self.filter(deleted_at__isnull=False)
+
+    def soft_delete(self, **extra_fields: Any) -> int:
+        """Soft delete every row with one UPDATE and return how many changed."""
+        now = django_timezone.now()
+        return self.alive().update(deleted_at=now, updated_at=now, **extra_fields)
 
 
 class AbstractBaseModel(Model):
@@ -22,14 +43,24 @@ class AbstractBaseModel(Model):
         blank=True,
     )
 
+    objects = SoftDeleteQuerySet.as_manager()
+
     class Meta:
         """Meta class for AbstractBaseModel."""
 
         abstract = True
 
-    def delete(self, *args: tuple[Any, ...], **kwargs: dict[Any, Any]) -> None:
-        """Soft delete the object by setting deleted_at timestamp."""
-
-        # self.deleted_at = datetime.now(timezone.utc)  # Purely python way
+    def soft_delete(self, *extra_fields: str) -> None:
+        """Set deleted_at and save only the changed columns (plus updated_at)."""
         self.deleted_at = django_timezone.now()
-        self.save(update_fields=["deleted_at"])
+        self.save(update_fields=["deleted_at", "updated_at", *extra_fields])
+
+    def restore(self, *extra_fields: str) -> None:
+        """Undo a soft delete."""
+        self.deleted_at = None
+        self.save(update_fields=["deleted_at", "updated_at", *extra_fields])
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        """Soft delete instead of a real DELETE; keeps Model.delete()'s return shape."""
+        self.soft_delete()
+        return 1, {self._meta.label: 1}

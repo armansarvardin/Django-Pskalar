@@ -1,9 +1,16 @@
+from unittest.mock import patch
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.core.cache import cache
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
+from apps.auths.serializers import INVALID_CREDENTIALS_ERROR, RegisterSerializer
 from apps.auths.views import ACCESS_TOKEN_HEADER, REFRESH_TOKEN_HEADER
+
+# Throttling counts requests in the cache; tests use a local one instead of Redis.
+LOCMEM_CACHE = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
 
 User = get_user_model()
 
@@ -50,10 +57,28 @@ class UserModelTests(TestCase):
 
     def test_soft_delete(self):
         user = User.objects.create_user(email='delme@example.com', password='pass')
-        user.delete()
+        updated_before = user.updated_at
+        self.assertEqual(user.delete(), (1, {'auths.ClubUser': 1}))
         user.refresh_from_db()
         self.assertIsNotNone(user.deleted_at)
         self.assertFalse(user.is_active)
+        self.assertGreater(user.updated_at, updated_before)
+
+    def test_restore(self):
+        user = User.objects.create_user(email='back@example.com', password='pass')
+        user.delete()
+        user.restore()
+        user.refresh_from_db()
+        self.assertIsNone(user.deleted_at)
+        self.assertTrue(user.is_active)
+
+    def test_queryset_soft_delete_deactivates(self):
+        User.objects.create_user(email='a@example.com', password='pass')
+        User.objects.create_user(email='b@example.com', password='pass')
+        self.assertEqual(User.objects.filter(email__in=['a@example.com', 'b@example.com']).soft_delete(), 2)
+        self.assertEqual(User.objects.deleted().count(), 2)
+        self.assertFalse(User.objects.deleted().filter(is_active=True).exists())
+        self.assertEqual(User.objects.alive().count(), 0)
 
     def test_auth_user_model_is_custom(self):
         self.assertEqual(settings.AUTH_USER_MODEL, 'auths.ClubUser')
@@ -76,14 +101,36 @@ class UserAdminTests(TestCase):
         response = self.client.get(f'/admin/auths/clubuser/{self.superuser.pk}/change/')
         self.assertEqual(response.status_code, 200)
 
+    def test_bulk_delete_is_soft(self):
+        user = User.objects.create_user(email='bulk@example.com', password='pass')
+        response = self.client.post('/admin/auths/clubuser/', {
+            'action': 'delete_selected', '_selected_action': [user.pk], 'post': 'yes',
+        })
+        self.assertEqual(response.status_code, 302)
+        user.refresh_from_db()
+        self.assertIsNotNone(user.deleted_at)
+        self.assertFalse(user.is_active)
 
+    def test_restore_action(self):
+        user = User.objects.create_user(email='restore@example.com', password='pass')
+        user.delete()
+        self.client.post('/admin/auths/clubuser/', {'action': 'restore_users', '_selected_action': [user.pk]})
+        user.refresh_from_db()
+        self.assertIsNone(user.deleted_at)
+        self.assertTrue(user.is_active)
+
+
+@override_settings(CACHES=LOCMEM_CACHE)
 class AuthAPITests(TestCase):
     register_url = '/api/v1/auth/users/register/'
     login_url = '/api/v1/auth/users/login/'
+    logout_url = '/api/v1/auth/users/logout/'
     me_url = '/api/v1/auth/users/me/'
+    password_url = '/api/v1/auth/users/me/password/'
     refresh_url = '/api/v1/auth/token/refresh/'
 
     def setUp(self):
+        cache.clear()
         self.client = APIClient()
         self.user = User.objects.create_user(
             email='api@example.com', password=STRONG_PASSWORD,
@@ -131,12 +178,81 @@ class AuthAPITests(TestCase):
         self.assertIn(REFRESH_TOKEN_HEADER, response.headers)
         self.assertEqual(response.json()['email'], 'api@example.com')
 
+    def test_register_optional_fields(self):
+        response = self.client.post(self.register_url, {
+            'email': 'opt@example.com', 'first_name': 'Opt', 'last_name': 'Person',
+            'password': STRONG_PASSWORD, 'phone_number': '+998901234567', 'preferred_language': 'kk',
+        }, format='json')
+        self.assertEqual(response.status_code, 201)
+        user = User.objects.get(email='opt@example.com')
+        self.assertEqual(user.phone_number, '+998901234567')
+        self.assertEqual(user.preferred_language, 'kk')
+
+    def test_register_race_returns_400(self):
+        # Simulate a second request that passed validate_email before the first one saved.
+        with patch.object(RegisterSerializer, 'validate_email', lambda self, value: value.lower()):
+            response = self.client.post(self.register_url, {
+                'email': 'api@example.com', 'first_name': 'Dup', 'last_name': 'Person', 'password': STRONG_PASSWORD,
+            }, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('email', response.json())
+
     def test_login_wrong_password(self):
-        self.assertEqual(self.login(password='nope').status_code, 400)
+        response = self.login(password='nope')
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()['detail'], INVALID_CREDENTIALS_ERROR)
+
+    def test_login_unknown_email_looks_the_same(self):
+        response = self.login(email='nobody@example.com')
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()['detail'], INVALID_CREDENTIALS_ERROR)
 
     def test_login_soft_deleted_user(self):
         self.user.delete()
-        self.assertEqual(self.login().status_code, 400)
+        self.assertEqual(self.login().status_code, 401)
+
+    def test_login_is_throttled(self):
+        for _ in range(5):
+            self.assertEqual(self.login(password='nope').status_code, 401)
+        self.assertEqual(self.login().status_code, 429)
+
+    def test_logout_revokes_refresh(self):
+        refresh = self.login().headers[REFRESH_TOKEN_HEADER]
+        self.assertEqual(self.client.post(self.logout_url, HTTP_X_REFRESH_TOKEN=refresh).status_code, 204)
+        self.assertEqual(self.client.post(self.refresh_url, HTTP_X_REFRESH_TOKEN=refresh).status_code, 401)
+        self.assertEqual(self.client.post(self.logout_url, {'refresh': refresh}, format='json').status_code, 401)
+
+    def test_logout_needs_token(self):
+        self.assertEqual(self.client.post(self.logout_url).status_code, 400)
+        self.assertEqual(self.client.post(self.logout_url, {'refresh': 'garbage'}, format='json').status_code, 401)
+
+    def test_change_password(self):
+        old_refresh = self.login().headers[REFRESH_TOKEN_HEADER]
+        self.client.force_authenticate(self.user)
+        wrong = self.client.post(self.password_url, {'old_password': 'nope', 'new_password': 'Zq7!mWv4#rTy'}, format='json')
+        self.assertEqual(wrong.status_code, 400)
+        weak = self.client.post(self.password_url, {'old_password': STRONG_PASSWORD, 'new_password': 'password'}, format='json')
+        self.assertEqual(weak.status_code, 400)
+        self.assertIn('new_password', weak.json())
+        response = self.client.post(self.password_url, {'old_password': STRONG_PASSWORD, 'new_password': 'Zq7!mWv4#rTy'}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(ACCESS_TOKEN_HEADER, response.headers)
+        self.assertEqual(self.client.post(self.refresh_url, HTTP_X_REFRESH_TOKEN=old_refresh).status_code, 401)
+        self.client.force_authenticate(None)
+        self.assertEqual(self.login().status_code, 401)
+        self.assertEqual(self.login(password='Zq7!mWv4#rTy').status_code, 200)
+
+    def test_delete_me(self):
+        refresh = self.login().headers[REFRESH_TOKEN_HEADER]
+        self.client.force_authenticate(self.user)
+        self.assertEqual(self.client.delete(self.me_url, {'password': 'nope'}, format='json').status_code, 400)
+        self.assertEqual(self.client.delete(self.me_url, {'password': STRONG_PASSWORD}, format='json').status_code, 204)
+        self.user.refresh_from_db()
+        self.assertIsNotNone(self.user.deleted_at)
+        self.assertFalse(self.user.is_active)
+        self.client.force_authenticate(None)
+        self.assertEqual(self.login().status_code, 401)
+        self.assertEqual(self.client.post(self.refresh_url, HTTP_X_REFRESH_TOKEN=refresh).status_code, 401)
 
     def test_me_with_token(self):
         token = self.login().headers[ACCESS_TOKEN_HEADER]

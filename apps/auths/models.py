@@ -5,13 +5,18 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db.models import CharField, EmailField
 from django.db.models.enums import TextChoices
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from apps.abstracts.models import AbstractBaseModel
+from apps.abstracts.models import AbstractBaseModel, SoftDeleteQuerySet
 
 
-class CustomUserManager(BaseUserManager['ClubUser']):
+class ClubUserQuerySet(SoftDeleteQuerySet):
+    def soft_delete(self, **extra_fields: Any) -> int:
+        """A soft-deleted user must not be able to log in."""
+        return super().soft_delete(is_active=False, **extra_fields)
+
+
+class CustomUserManager(BaseUserManager.from_queryset(ClubUserQuerySet)):  # type: ignore[misc]
     use_in_migrations = True
 
     def create_user(self, email: str, password: str | None = None, **extra_fields: Any) -> 'ClubUser':
@@ -64,7 +69,11 @@ class ClubUser(AbstractUser, AbstractBaseModel):
     def __str__(self) -> str:
         return self.get_full_name() or self.email
 
-    def delete(self, *args: Any, **kwargs: Any) -> None:
-        self.deleted_at = timezone.now()
+    def soft_delete(self, *extra_fields: str) -> None:
+        """A soft-deleted user must not be able to log in."""
         self.is_active = False
-        self.save(update_fields=["deleted_at", "is_active"])
+        super().soft_delete("is_active", *extra_fields)
+
+    def restore(self, *extra_fields: str) -> None:
+        self.is_active = True
+        super().restore("is_active", *extra_fields)
