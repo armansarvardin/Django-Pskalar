@@ -1,10 +1,11 @@
-from typing import Any
+from typing import Any, Self
 
 from django.conf import settings
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db.models import CharField, EmailField
 from django.db.models.enums import TextChoices
+from django.db.models.fields import BooleanField
 from django.utils.translation import gettext_lazy as _
 
 from apps.abstracts.models import AbstractBaseModel, SoftDeleteQuerySet
@@ -14,6 +15,9 @@ class ClubUserQuerySet(SoftDeleteQuerySet):
     def soft_delete(self, **extra_fields: Any) -> int:
         """A soft-deleted user must not be able to log in."""
         return super().soft_delete(is_active=False, **extra_fields)
+
+    def awaiting_verification(self) -> Self:
+        return self.alive().filter(is_active=True, is_email_verified=False)
 
 
 class CustomUserManager(BaseUserManager.from_queryset(ClubUserQuerySet)):  # type: ignore[misc]
@@ -57,6 +61,7 @@ class ClubUser(AbstractUser, AbstractBaseModel):
         choices=UserRole,
         default=UserRole.GUEST
     )
+    is_email_verified = BooleanField(default=True, verbose_name=_("Email verified"))
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["first_name", "last_name"]

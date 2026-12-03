@@ -28,3 +28,11 @@ class PasswordRateThrottle(IPRateThrottle):
     """For endpoints that check the current password (change password, delete account)."""
     scope = 'auth_password'
     rate = '5/min'
+
+class VerifyRateThrottle(IPRateThrottle):
+    scope = 'auth_verify'
+    rate = '10/min'
+
+class ResendCodeRateThrottle(IPRateThrottle):
+    scope = 'auth_resend_code'
+    rate = '5/hour'

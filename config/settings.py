@@ -259,14 +259,19 @@ UNFOLD = {
                 'icon': 'payments',
                 'items': [
                     {
-                        'title': 'Invoices',
-                        'icon': 'description',
-                        'link': '/admin/finance/invoice/',
+                        'title': 'Shifts',
+                        'icon': 'schedule',
+                        'link': '/admin/finance/shift/',
                     },
                     {
                         'title': 'Payments',
                         'icon': 'credit_card',
                         'link': '/admin/finance/payment/',
+                    },
+                    {
+                        'title': 'Expenses',
+                        'icon': 'receipt_long',
+                        'link': '/admin/finance/expense/',
                     },
                 ],
             },
