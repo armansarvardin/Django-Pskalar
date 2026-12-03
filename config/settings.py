@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'apps.abstracts',
     'apps.auths',
     'apps.finance',
+    'apps.maintenance',
     'apps.rental',
     'apps.store',
 ]
@@ -66,7 +67,6 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'apps.rental.middleware.UserLanguageMiddleware',
-    'apps.store.middlewares.StoreLanguageMiddleware',   
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -151,9 +151,16 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': os.getenv(
+            'EMAIL_BACKEND',
+            'django.core.mail.backends.console.EmailBackend',
+        ),
     },
 }
+DEFAULT_FROM_EMAIL = os.getenv(
+    'DEFAULT_FROM_EMAIL',
+    'maintenance@pskalar.local',
+)
 
 REDIS_URL = os.getenv('RENTAL_REDIS_URL', 'redis://127.0.0.1:6384').rstrip('/')
 CACHES = {
@@ -161,7 +168,11 @@ CACHES = {
         'BACKEND': 'django_redis.cache.RedisCache',
         'LOCATION': f'{REDIS_URL}/0',
         'KEY_PREFIX': 'pskalar',
-        'OPTIONS': {'IGNORE_EXCEPTIONS': True},
+        'OPTIONS': {
+            'IGNORE_EXCEPTIONS': True,
+            'SOCKET_CONNECT_TIMEOUT': 0.5,
+            'SOCKET_TIMEOUT': 0.5,
+        },
     },
 }
 CELERY_BROKER_URL = f'{REDIS_URL}/1'
@@ -256,6 +267,22 @@ UNFOLD = {
                         'title': 'Payments',
                         'icon': 'credit_card',
                         'link': '/admin/finance/payment/',
+                    },
+                ],
+            },
+            {
+                'title': 'Maintenance',
+                'icon': 'build',
+                'items': [
+                    {
+                        'title': 'Maintenance Tickets',
+                        'icon': 'build',
+                        'link': '/admin/maintenance/maintenanceticket/',
+                    },
+                    {
+                        'title': 'Language Preferences',
+                        'icon': 'translate',
+                        'link': '/admin/maintenance/maintenanceprofile/',
                     },
                 ],
             },

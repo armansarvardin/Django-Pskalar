@@ -13,8 +13,4 @@ app.conf.beat_schedule = {
         "task": "rental.expire_uncollected",
         "schedule": crontab(),  # Every minute, UTC
     },
-    "store-daily-report": {
-        "task": "store.send_daily_report",
-        "schedule": crontab(hour=4, minute=0),  # 04:00 UTC = 09:00 in Astana
-    },
 }
