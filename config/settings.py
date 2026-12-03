@@ -63,7 +63,6 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'apps.rental.middleware.UserLanguageMiddleware',
-    'apps.maintenance.middleware.MaintenanceLanguageMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -124,7 +123,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en'
 LANGUAGES = (('en', _('English')), ('ru', _('Russian')), ('kk', _('Kazakh')))
-LOCALE_PATHS = [BASE_DIR / 'apps' / 'rental' / 'locale']
+LOCALE_PATHS = [
+    BASE_DIR / 'apps' / 'rental' / 'locale',
+    BASE_DIR / 'apps' / 'store' / 'locale',
+]
 MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
 
 TIME_ZONE = 'UTC'

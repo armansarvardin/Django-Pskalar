@@ -12,8 +12,8 @@ from apps.store.models import Category, Product, Sale, SaleItem
 class StoreBaseAdmin(ModelAdmin):
 
     def has_delete_permission(
-            self, 
-            request: HttpRequest, 
+            self,
+            request: HttpRequest,
             obj: object = None,
         ) -> bool:
         if obj is None:
@@ -26,10 +26,11 @@ class CategoryAdmin(StoreBaseAdmin):
     list_display_links = ("id", "name")
     search_fields = ("name",)
     readonly_fields = ("created_at", "updated_at", "deleted_at")
+    fields = ("name_en", "name_ru", "name_kk", "created_at", "updated_at", "deleted_at")  # ← new
 
     @display(description="Products")
     def products_count(self, obj: Category) -> int:
-        return obj.products.count()
+        return obj.products.filter(deleted_at__isnull=True).count()  # ← changed
 
 @register(Product)
 class ProductAdmin(StoreBaseAdmin):
@@ -45,14 +46,15 @@ class ProductAdmin(StoreBaseAdmin):
         "is_active",
     )
     list_display_links = ("id", "name")
-    list_editable = ("price", "stock", "is_active")
+    list_editable = ("price", "is_active")  # ← changed: no "stock"
     list_filter = ("category", "is_active", LowStockFilter)
     search_fields = ("name", "=sku")
     search_help_text = "Search by name or exact SKU"
     list_per_page = 50
-    readonly_fields = ("created_at", "updated_at", "deleted_at")
+    readonly_fields = ("stock", "created_at", "updated_at", "deleted_at")  # ← changed: + "stock"
     fieldsets = (
-        ("Product", {"fields": ("category", "name", "sku", "description")}),
+        ("Product", {"fields": ("category", "name_en", "name_ru", "name_kk", "sku")}),  # ← changed
+        ("Description", {"fields": ("description_en", "description_ru", "description_kk")}),  # ← new
         ("Price and stock", {"fields": ("price", "stock", "is_active")}),
         (
             "Dates",
@@ -72,9 +74,13 @@ class ProductAdmin(StoreBaseAdmin):
 
 class SaleItemInline(TabularInline):
     model = SaleItem
-    extra = 1
-    fields = ("product", "quantity", "unit_price", "show_subtotal")
-    readonly_fields = ("show_subtotal",)
+    extra = 0  # ← changed
+    can_delete = False  # ← new
+    fields = ("product", "quantity", "unit_price", "show_subtotal", "deleted_at")  # ← changed: + "deleted_at"
+    readonly_fields = fields  # ← changed: everything read-only
+
+    def has_add_permission(self, request: HttpRequest, obj: object = None) -> bool:  # ← new
+        return False
 
     @display(description="Subtotal")
     def show_subtotal(self, obj: SaleItem) -> Decimal | str:
@@ -95,10 +101,11 @@ class SaleAdmin(StoreBaseAdmin):
         "status",
     )
     list_display_links = ("id", "created_at")
+    list_filter = ("status",)  # ← new
     search_fields = ("=id", "note")
     date_hierarchy = "created_at"
     inlines = (SaleItemInline,)
-    readonly_fields = ("show_total", "created_at", "updated_at", "deleted_at")
+    readonly_fields = ("status", "show_total", "created_at", "updated_at", "deleted_at")  # ← changed: + "status"
     fieldsets = (
         ("Sale", {"fields": ("cashier", "customer", "status", "show_total", "note")}),
         (
@@ -112,7 +119,7 @@ class SaleAdmin(StoreBaseAdmin):
 
     @display(description="Items")
     def items_count(self, obj: Sale) -> int:
-        return obj.items.count()
+        return len(obj.active_items)  # ← changed
 
     @display(description="Total")
     def show_total(self, obj: Sale) -> Decimal | str:

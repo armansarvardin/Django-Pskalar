@@ -6,3 +6,6 @@ class StoreConfig(AppConfig):
     name = 'apps.store'
     label = "store"
     verbose_name = "Store"
+
+    def ready(self) -> None:
+        from apps.store import signals

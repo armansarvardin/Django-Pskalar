@@ -13,8 +13,4 @@ app.conf.beat_schedule = {
         "task": "rental.expire_uncollected",
         "schedule": crontab(),  # Every minute, UTC
     },
-    "maintenance-overdue-ticket-reminders": {
-        "task": "apps.maintenance.tasks.send_overdue_maintenance_reminders",
-        "schedule": crontab(hour=9, minute=0),
-    },
 }

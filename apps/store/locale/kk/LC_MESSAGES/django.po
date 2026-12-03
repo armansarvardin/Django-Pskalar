@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Store\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 12:52+0000\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: apps/store/decorators.py:27
+#, python-format
+msgid "%(entity)s ID must be a number."
+msgstr "«%(entity)s» ID-і сан болуы керек."
+
+#: apps/store/decorators.py:37
+#, python-format
+msgid "%(entity)s with ID %(pk)s hasn't been found."
+msgstr "ID %(pk)s бар «%(entity)s» табылмады."
+
+#: apps/store/decorators.py:111
+msgid "Too many requests. Please try again later."
+msgstr "Сұраныстар тым көп. Кейінірек қайталап көріңіз."
+
+#: apps/store/models.py:31 apps/store/models.py:65
+msgid "name"
+msgstr "атауы"
+
+#: apps/store/models.py:35 apps/store/models.py:61
+msgid "category"
+msgstr "санат"
+
+#: apps/store/models.py:36
+msgid "categories"
+msgstr "санаттар"
+
+#: apps/store/models.py:69
+msgid "SKU"
+msgstr "артикул"
+
+#: apps/store/models.py:70
+msgid "Unique product code, e.g. DRK-COLA-05"
+msgstr "Тауардың бірегей коды, мысалы DRK-COLA-05"
+
+#: apps/store/models.py:75
+msgid "description"
+msgstr "сипаттамасы"
+
+#: apps/store/models.py:80
+msgid "price"
+msgstr "бағасы"
+
+#: apps/store/models.py:84
+msgid "in stock"
+msgstr "қоймада"
+
+#: apps/store/models.py:88
+msgid "is on sale"
+msgstr "сатылымда"
+
+#: apps/store/models.py:92 apps/store/models.py:192
+msgid "product"
+msgstr "тауар"
+
+#: apps/store/models.py:93
+msgid "products"
+msgstr "тауарлар"
+
+#: apps/store/models.py:121
+msgid "Open"
+msgstr "Ашық"
+
+#: apps/store/models.py:122
+msgid "Completed"
+msgstr "Аяқталды"
+
+#: apps/store/models.py:123
+msgid "Canceled"
+msgstr "Болдырылмады"
+
+#: apps/store/models.py:129
+msgid "cashier"
+msgstr "кассир"
+
+#: apps/store/models.py:137
+msgid "customer"
+msgstr "сатып алушы"
+
+#: apps/store/models.py:143
+msgid "status"
+msgstr "мәртебесі"
+
+#: apps/store/models.py:148
+msgid "note"
+msgstr "ескертпе"
+
+#: apps/store/models.py:152 apps/store/models.py:186
+msgid "sale"
+msgstr "сату"
+
+#: apps/store/models.py:153
+msgid "sales"
+msgstr "сатулар"
+
+#: apps/store/models.py:164
+#, python-format
+msgid "Sale #%(id)s"
+msgstr "Сату №%(id)s"
+
+#: apps/store/models.py:196
+msgid "quantity"
+msgstr "саны"
+
+#: apps/store/models.py:201
+msgid "price per item"
+msgstr "бірлік бағасы"
+
+#: apps/store/models.py:202
+msgid "Price for one item at the moment of sale."
+msgstr "Сату сәтіндегі бір бірліктің бағасы."
+
+#: apps/store/models.py:206
+msgid "sale item"
+msgstr "сату позициясы"
+
+#: apps/store/models.py:207
+msgid "sale items"
+msgstr "сату позициялары"
+
+#: apps/store/permissions.py:24
+msgid "Only store staff can do this."
+msgstr "Мұны тек дүкен қызметкерлері жасай алады."
+
+#: apps/store/permissions.py:33
+msgid "Only store staff can change store data."
+msgstr "Дүкен деректерін тек дүкен қызметкерлері өзгерте алады."
+
+#: apps/store/permissions.py:46
+msgid "This is not your purchase."
+msgstr "Бұл сіздің сатып алуыңыз емес."
+
+#: apps/store/serializers.py:56
+msgid "A category with this name already exists."
+msgstr "Мұндай атаумен санат бар."
+
+#: apps/store/serializers.py:128
+msgid "A product with this SKU already exists."
+msgstr "Мұндай артикулмен тауар бар."
+
+#: apps/store/serializers.py:219
+msgid "Only an open sale can be changed."
+msgstr "Тек ашық сатуды өзгертуге болады."
+
+#: apps/store/serializers.py:239
+msgid "Items can be added only to an open sale."
+msgstr "Позицияларды тек ашық сатуға қосуға болады."
+
+#: apps/store/serializers.py:241 apps/store/views.py:199
+msgid "This product is not on sale."
+msgstr "Бұл тауар сатылымда жоқ."
+
+#: apps/store/serializers.py:244
+msgid "This product is already in the sale. Change its quantity instead."
+msgstr "Бұл тауар сатуда бар. Оның санын өзгертіңіз."
+
+#: apps/store/serializers.py:257
+msgid "Items can be changed only in an open sale."
+msgstr "Позицияларды тек ашық сатуда өзгертуге болады."
+
+#: apps/store/tasks.py:43
+#, python-format
+msgid "Your receipt #%(id)s"
+msgstr "Сіздің чегіңіз №%(id)s"
+
+#: apps/store/tasks.py:44
+msgid "Thank you for your purchase!"
+msgstr "Сатып алғаныңызға рахмет!"
+
+#: apps/store/tasks.py:47
+#, python-format
+msgid "%(quantity)s x %(product)s = %(subtotal)s KZT"
+msgstr "%(quantity)s x %(product)s = %(subtotal)s тг"
+
+#: apps/store/tasks.py:51
+#, python-format
+msgid "Total: %(total)s KZT"
+msgstr "Барлығы: %(total)s тг"
+
+#: apps/store/tasks.py:88
+#, python-format
+msgid "Low stock: %(product)s"
+msgstr "Таусылып барады: %(product)s"
+
+#: apps/store/tasks.py:90
+#, python-format
+msgid "Only %(stock)s left of %(product)s (SKU %(sku)s). Please restock."
+msgstr ""
+"%(product)s тауарынан (артикул %(sku)s) тек %(stock)s дана қалды. Қорды "
+"толықтырыңыз."
+
+#: apps/store/tasks.py:139
+msgid "Daily store report"
+msgstr "Дүкеннің күнделікті есебі"
+
+#: apps/store/tasks.py:141
+msgid "Store report for the last 24 hours"
+msgstr "Соңғы 24 сағаттағы дүкен есебі"
+
+#: apps/store/tasks.py:143
+#, python-format
+msgid "Completed sales: %(count)s"
+msgstr "Аяқталған сатулар: %(count)s"
+
+#: apps/store/tasks.py:144
+#, python-format
+msgid "Revenue: %(revenue)s KZT"
+msgstr "Түсім: %(revenue)s тг"
+
+#: apps/store/tasks.py:145
+#, python-format
+msgid "Sales still open: %(count)s"
+msgstr "Ашық сатулар: %(count)s"
+
+#: apps/store/tasks.py:149
+msgid "Products to restock:"
+msgstr "Толықтыру керек тауарлар:"
+
+#: apps/store/tasks.py:153
+msgid "All products are in stock."
+msgstr "Барлық тауарлар қоймада бар."
+
+#: apps/store/views.py:100 apps/store/views.py:109 apps/store/views.py:124
+msgid "Category"
+msgstr "Санат"
+
+#: apps/store/views.py:131
+msgid "This category still has products. Move or delete them first."
+msgstr "Бұл санатта әлі тауарлар бар. Алдымен оларды көшіріңіз немесе жойыңыз."
+
+#: apps/store/views.py:192 apps/store/views.py:209 apps/store/views.py:224
+#: apps/store/views.py:260
+msgid "Product"
+msgstr "Тауар"
+
+#: apps/store/views.py:317 apps/store/views.py:326 apps/store/views.py:341
+#: apps/store/views.py:359 apps/store/views.py:388
+msgid "Sale"
+msgstr "Сату"
+
+#: apps/store/views.py:350
+msgid "Only a canceled sale or an empty open sale can be deleted."
+msgstr "Тек болдырылмаған немесе бос ашық сатуды жоюға болады."
+
+#: apps/store/views.py:366
+msgid "Only an open sale can be completed."
+msgstr "Тек ашық сатуды аяқтауға болады."
+
+#: apps/store/views.py:371
+msgid "Add at least one item before completing the sale."
+msgstr "Сатуды аяқтамас бұрын кемінде бір позиция қосыңыз."
+
+#: apps/store/views.py:395
+msgid "This sale is already canceled."
+msgstr "Бұл сату бұрыннан болдырылмаған."
+
+#: apps/store/views.py:456 apps/store/views.py:496
+msgid "Not enough of this product in stock."
+msgstr "Бұл тауар қоймада жеткіліксіз."
+
+#: apps/store/views.py:475 apps/store/views.py:484 apps/store/views.py:515
+msgid "Sale item"
+msgstr "Сату позициясы"
+
+#: apps/store/views.py:522
+msgid "Items can be removed only from an open sale."
+msgstr "Позицияларды тек ашық сатудан алып тастауға болады."
