@@ -7,25 +7,26 @@ from apps.store.models import Category, Product
 
 
 class Command(BaseCommand):
-    """Fill the store with test categories and products."""
+    """Fill the store with test categories and products (en, ru, kk)."""
 
     help = "Create test categories and products for the store."
 
-    CATALOG: dict[str, list[tuple[str, str, str]]] = {
-        "Drinks": [
-            ("Coca-Cola 0.5 L", "DRK-COLA-05", "400.00"),
-            ("Fanta 0.5 L", "DRK-FANTA-05", "400.00"),
-            ("Water 0.5 L", "DRK-WATER-05", "250.00"),
-            ("Red Bull 0.25 L", "DRK-REDBULL-025", "900.00"),
+    # (category en, ru, kk) -> [(product en, ru, kk, sku, price)]
+    CATALOG: dict[tuple[str, str, str], list[tuple[str, str, str, str, str]]] = {
+        ("Drinks", "Напитки", "Сусындар"): [
+            ("Coca-Cola 0.5 L", "Кока-Кола 0,5 л", "Кока-Кола 0,5 л", "DRK-COLA-05", "400.00"),
+            ("Fanta 0.5 L", "Фанта 0,5 л", "Фанта 0,5 л", "DRK-FANTA-05", "400.00"),
+            ("Water 0.5 L", "Вода 0,5 л", "Су 0,5 л", "DRK-WATER-05", "250.00"),
+            ("Red Bull 0.25 L", "Ред Булл 0,25 л", "Ред Булл 0,25 л", "DRK-REDBULL-025", "900.00"),
         ],
-        "Snacks": [
-            ("Lays Classic", "SNK-LAYS-01", "600.00"),
-            ("Pringles Original", "SNK-PRINGLES-01", "1200.00"),
-            ("Snickers", "SNK-SNICKERS-01", "450.00"),
+        ("Snacks", "Закуски", "Тағамдар"): [
+            ("Lays Classic", "Лейс Классические", "Лейс Классикалық", "SNK-LAYS-01", "600.00"),
+            ("Pringles Original", "Принглс Оригинальные", "Принглс Түпнұсқа", "SNK-PRINGLES-01", "1200.00"),
+            ("Snickers", "Сникерс", "Сникерс", "SNK-SNICKERS-01", "450.00"),
         ],
-        "Accessories": [
-            ("DualSense Controller", "ACC-DUALSENSE", "35000.00"),
-            ("Controller Charging Station", "ACC-CHARGER", "15000.00"),
+        ("Accessories", "Аксессуары", "Аксессуарлар"): [
+            ("DualSense Controller", "Геймпад DualSense", "DualSense геймпады", "ACC-DUALSENSE", "35000.00"),
+            ("Controller Charging Station", "Зарядная станция для геймпадов", "Геймпадқа арналған зарядтау станциясы", "ACC-CHARGER", "15000.00"),
         ],
     }
 
@@ -52,19 +53,21 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING("Nothing new to create."))
 
     def __get_categories(self) -> dict[str, Category]:
-        """Return categories by name, creating the missing ones."""
+        """Return categories by English name, creating the missing ones."""
         categories: dict[str, Category] = {}
         for category in Category.objects.filter(deleted_at__isnull=True):
-            categories[category.name] = category
+            categories[category.name_en] = category
 
         new_categories: list[Category] = []
-        for name in self.CATALOG:
-            if name not in categories:
-                new_categories.append(Category(name=name))
+        for name_en, name_ru, name_kk in self.CATALOG:
+            if name_en not in categories:
+                new_categories.append(
+                    Category(name=name_en, name_en=name_en, name_ru=name_ru, name_kk=name_kk)
+                )
 
         Category.objects.bulk_create(new_categories)
         for category in new_categories:
-            categories[category.name] = category
+            categories[category.name_en] = category
         return categories
 
     def __create_products(
@@ -78,15 +81,18 @@ class Command(BaseCommand):
         )
 
         new_products: list[Product] = []
-        for category_name, items in self.CATALOG.items():
-            for name, sku, price in items:
+        for (category_en, category_ru, category_kk), items in self.CATALOG.items():
+            for name_en, name_ru, name_kk, sku, price in items:
                 if sku in used_skus:
                     continue
                 used_skus.add(sku)
                 new_products.append(
                     Product(
-                        category=categories[category_name],
-                        name=name,
+                        category=categories[category_en],
+                        name=name_en,
+                        name_en=name_en,
+                        name_ru=name_ru,
+                        name_kk=name_kk,
                         sku=sku,
                         price=Decimal(price),
                         stock=stock,
