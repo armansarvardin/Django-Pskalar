@@ -56,7 +56,7 @@ def validate_serializer_data(serializer_class: Type[Serializer]) -> Callable:
 
         @wraps(func)
         def wrapper(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
-            if request.method in ("POSR", "PUT", "PATCH"):
+            if request.method in ("POST", "PUT", "PATCH"):
                 data: Any = request.data
             else:
                 data = request.query_params
