@@ -29,6 +29,8 @@ def check_code(user_id: int, code: str) -> bool:
     stored = cache.get(code_key(user_id))
     if stored is None:
         return False
+    # incr() raises if the counter is missing (e.g. evicted), so make sure it exists first.
+    cache.add(attempts_key(user_id), 0, ATTEMPTS_TTL)
     if cache.incr(attempts_key(user_id)) > MAX_ATTEMPTS:
         forget_code(user_id)
         return False

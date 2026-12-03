@@ -27,7 +27,7 @@ from apps.auths.tokens import (
 
 HTTP_GET_METHOD = "GET"
 HTTP_DELETE_METHOD = "DELETE"
-RESEND_ACCEPTED_MESSAGE = "some shit"
+RESEND_ACCEPTED_MESSAGE = "If the account exists and is awaiting verification, a new code has been sent"
 
 class UserViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated]
@@ -43,6 +43,8 @@ class UserViewSet(viewsets.ViewSet):
         serializer = serializers.RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        # Registration counts as the first send, so an immediate resend hits the cooldown.
+        verification.start_cooldown(user.pk)
         transaction.on_commit(partial(send_verification_code.delay, user.pk))
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
