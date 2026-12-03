@@ -1,121 +1,152 @@
 from decimal import Decimal
-from django.test import TestCase
-from django.contrib.auth import get_user_model
-from django.utils import timezone
 from datetime import timedelta
 
-from apps.finance.models import Invoice, Payment
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from rest_framework.test import APIClient
+
+from apps.finance.models import (
+    PaymentMethod,
+    Shift,
+    Payment,
+    Expense,
+    DailyReport,
+)
 from apps.rental.models import Rental
+
 
 User = get_user_model()
 
 
-class InvoiceModelTests(TestCase):
+class FinanceModelTests(TestCase):
+
     def setUp(self):
-        self.user = User.objects.create_user(email='customer@example.com', password='pass')
-        self.now = timezone.now()
-        self.rental = Rental.objects.create(
+        self.user = User.objects.create_user(
+            email="finance@example.com",
+            password="TestPassword123!",
+        )
+
+    def test_payment_method(self):
+        method = PaymentMethod.objects.create(
+            code=PaymentMethod.Code.CASH,
+            name="Cash",
+            commission_percent=Decimal("0.00"),
+        )
+        self.assertEqual(str(method), "Cash")
+
+    def test_shift(self):
+        shift = Shift.objects.create(
+            cashier=self.user,
+            opening_cash=Decimal("5000.00"),
+        )
+        self.assertEqual(shift.status, Shift.Status.OPEN)
+        self.assertIsNone(shift.closed_at)
+
+    def test_payment(self):
+        now = timezone.now()
+
+        rental = Rental.objects.create(
             customer=self.user,
-            start_at=self.now,
-            end_at=self.now + timedelta(hours=2),
+            start_at=now,
+            end_at=now + timedelta(hours=2),
         )
 
-    def test_create_invoice(self):
-        invoice = Invoice.objects.create(
-            rental=self.rental,
-            customer=self.user,
-            total_amount=Decimal('50.00'),
-        )
-        self.assertEqual(invoice.status, Invoice.Status.DRAFT)
-        self.assertEqual(invoice.total_amount, Decimal('50.00'))
-
-    def test_invoice_str(self):
-        invoice = Invoice.objects.create(
-            rental=self.rental,
-            customer=self.user,
-            total_amount=Decimal('50.00'),
-        )
-        self.assertIn(str(invoice.pk), str(invoice))
-        self.assertIn('Draft', str(invoice))
-
-    def test_walkin_invoice(self):
-        walkin_rental = Rental.objects.create(
-            customer_name='Bekzod',
-            start_at=self.now,
-            end_at=self.now + timedelta(hours=1),
-        )
-        invoice = Invoice.objects.create(
-            rental=walkin_rental,
-            customer_name='Bekzod',
-            total_amount=Decimal('25.00'),
-        )
-        self.assertIsNone(invoice.customer)
-        self.assertIn('Bekzod', str(invoice))
-
-
-class PaymentModelTests(TestCase):
-    def setUp(self):
-        self.user = User.objects.create_user(email='payer@example.com', password='pass')
-        self.now = timezone.now()
-        self.rental = Rental.objects.create(
-            customer=self.user,
-            start_at=self.now,
-            end_at=self.now + timedelta(hours=2),
-        )
-        self.invoice = Invoice.objects.create(
-            rental=self.rental,
-            customer=self.user,
-            total_amount=Decimal('50.00'),
+        method = PaymentMethod.objects.create(
+            code=PaymentMethod.Code.KASPI_QR,
+            name="Kaspi QR",
         )
 
-    def test_create_payment(self):
         payment = Payment.objects.create(
-            invoice=self.invoice,
-            amount=Decimal('50.00'),
-            method=Payment.Method.CASH,
+            rental=rental,
+            method=method,
+            amount=Decimal("3000.00"),
         )
+
         self.assertEqual(payment.status, Payment.Status.PENDING)
+        self.assertEqual(payment.rental, rental)
 
-    def test_payment_str(self):
-        payment = Payment.objects.create(
-            invoice=self.invoice,
-            amount=Decimal('25.00'),
-            method=Payment.Method.CARD,
+    def test_expense(self):
+        expense = Expense.objects.create(
+            category=Expense.Category.REPAIR,
+            amount=Decimal("2500.00"),
+            description="Controller repair",
         )
-        self.assertIn('25.00', str(payment))
-        self.assertIn('Pending', str(payment))
 
+        self.assertEqual(expense.category, Expense.Category.REPAIR)
 
-class FinanceAdminTests(TestCase):
-    def setUp(self):
-        self.superuser = User.objects.create_superuser(
-            email='admin@example.com', password='admin123',
+    def test_daily_report(self):
+        report = DailyReport.objects.create(
+            date=timezone.localdate(),
+            gross_income=Decimal("10000.00"),
+            expenses_total=Decimal("2000.00"),
+            net_profit=Decimal("8000.00"),
         )
-        self.client.force_login(self.superuser)
 
-    def test_invoice_changelist(self):
-        response = self.client.get('/admin/finance/invoice/')
-        self.assertEqual(response.status_code, 200)
-
-    def test_payment_changelist(self):
-        response = self.client.get('/admin/finance/payment/')
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(report.net_profit, Decimal("8000.00"))
 
 
 class FinanceAPITests(TestCase):
+
     def setUp(self):
-        self.user = User.objects.create_user(email='apiuser@example.com', password='pass')
-        self.client.force_login(self.user)
+        self.user = User.objects.create_user(
+            email="adminfinance@example.com",
+            password="TestPassword123!",
+            is_staff=True,
+        )
 
-    def test_list_invoices(self):
-        response = self.client.get('/api/v1/finance/invoices/')
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+
+    def test_payment_methods_list(self):
+        url = reverse("paymentmethod-list")
+        response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
 
-    def test_list_payments(self):
-        response = self.client.get('/api/v1/finance/payments/')
-        self.assertEqual(response.status_code, 200)
+    def test_payment_method_create(self):
+        url = reverse("paymentmethod-list")
 
-    def test_unauthenticated_access_denied(self):
-        self.client.logout()
-        response = self.client.get('/api/v1/finance/invoices/')
-        self.assertEqual(response.status_code, 401)
+        response = self.client.post(
+            url,
+            {
+                "code": "CASH",
+                "name": "Cash",
+                "commission_percent": "0.00",
+                "requires_reference": False,
+                "is_active": True,
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertTrue(
+            PaymentMethod.objects.filter(code="CASH").exists()
+        )
+
+    def test_payment_methods_requires_staff(self):
+        customer = User.objects.create_user(
+            email="customer@example.com",
+            password="TestPassword123!",
+        )
+        self.client.force_authenticate(user=customer)
+
+        response = self.client.get(reverse("paymentmethod-list"))
+        self.assertEqual(response.status_code, 403)
+
+    def test_expense_negative_amount_rejected(self):
+        url = reverse("expense-list")
+
+        response = self.client.post(
+            url,
+            {
+                "category": "REPAIR",
+                "amount": "-100.00",
+                "paid_from_cash": False,
+                "description": "Invalid expense",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)

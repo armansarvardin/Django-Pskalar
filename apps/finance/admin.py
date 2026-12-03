@@ -1,36 +1,53 @@
 from django.contrib import admin
-from unfold.admin import ModelAdmin, TabularInline
+from unfold.admin import ModelAdmin
 
-from apps.finance.models import Invoice, Payment
-
-
-class PaymentInline(TabularInline):
-    model = Payment
-    extra = 0
-    fields = ('amount', 'method', 'status', 'reference', 'paid_at')
-    readonly_fields = ('created_at',)
+from apps.finance.models import (
+    PaymentMethod, Shift, Payment, Expense, DailyReport,
+)
 
 
-@admin.register(Invoice)
-class InvoiceAdmin(ModelAdmin):
-    list_display = ('pk', 'display_customer', 'rental', 'status', 'total_amount', 'issued_at', 'due_at')
-    list_filter = ('status',)
-    search_fields = ('customer__email', 'customer__first_name', 'customer__last_name', 'customer_name')
-    ordering = ('-created_at',)
-    readonly_fields = ('created_at', 'updated_at')
-    inlines = [PaymentInline]
+@admin.register(PaymentMethod)
+class PaymentMethodAdmin(ModelAdmin):
+    list_display = (
+        "id", "code", "name",
+        "commission_percent", "is_active",
+    )
+    list_filter = ("code", "is_active")
+    search_fields = ("name",)
 
-    @admin.display(description='Customer')
-    def display_customer(self, obj):
-        if obj.customer:
-            return str(obj.customer)
-        return obj.customer_name or 'Walk-in'
+
+@admin.register(Shift)
+class ShiftAdmin(ModelAdmin):
+    list_display = (
+        "id", "cashier", "status",
+        "opened_at", "closed_at",
+    )
+    list_filter = ("status",)
 
 
 @admin.register(Payment)
 class PaymentAdmin(ModelAdmin):
-    list_display = ('pk', 'invoice', 'amount', 'method', 'status', 'paid_at')
-    list_filter = ('status', 'method')
-    search_fields = ('reference', 'invoice__pk')
-    ordering = ('-created_at',)
-    readonly_fields = ('created_at', 'updated_at')
+    list_display = (
+        "id", "rental", "method",
+        "amount", "status", "paid_at",
+    )
+    list_filter = ("status", "method")
+    search_fields = ("external_ref",)
+
+
+@admin.register(Expense)
+class ExpenseAdmin(ModelAdmin):
+    list_display = (
+        "id", "category", "amount",
+        "paid_from_cash", "shift",
+    )
+    list_filter = ("category", "paid_from_cash")
+
+
+@admin.register(DailyReport)
+class DailyReportAdmin(ModelAdmin):
+    list_display = (
+        "id", "date", "rentals_count",
+        "gross_income", "net_profit",
+    )
+    ordering = ("-date",)
