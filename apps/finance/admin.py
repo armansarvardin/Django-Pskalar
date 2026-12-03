@@ -1,36 +1,39 @@
 from django.contrib import admin
-from unfold.admin import ModelAdmin, TabularInline
+from unfold.admin import ModelAdmin
 
-from apps.finance.models import Invoice, Payment
-
-
-class PaymentInline(TabularInline):
-    model = Payment
-    extra = 0
-    fields = ('amount', 'method', 'status', 'reference', 'paid_at')
-    readonly_fields = ('created_at',)
+from apps.finance.models import DailyReport, Expense, Payment, PaymentMethod, Shift
 
 
-@admin.register(Invoice)
-class InvoiceAdmin(ModelAdmin):
-    list_display = ('pk', 'display_customer', 'rental', 'status', 'total_amount', 'issued_at', 'due_at')
+@admin.register(PaymentMethod)
+class PaymentMethodAdmin(ModelAdmin):
+    list_display = ('code', 'name', 'commission_percent', 'requires_reference', 'is_active')
+    list_filter = ('is_active',)
+
+
+@admin.register(Shift)
+class ShiftAdmin(ModelAdmin):
+    list_display = ('pk', 'cashier', 'status', 'opened_at', 'closed_at', 'opening_cash', 'closing')
     list_filter = ('status',)
-    search_fields = ('customer__email', 'customer__first_name', 'customer__last_name', 'customer_name')
-    ordering = ('-created_at',)
-    readonly_fields = ('created_at', 'updated_at')
-    inlines = [PaymentInline]
-
-    @admin.display(description='Customer')
-    def display_customer(self, obj):
-        if obj.customer:
-            return str(obj.customer)
-        return obj.customer_name or 'Walk-in'
+    ordering = ('-opened_at',)
 
 
 @admin.register(Payment)
 class PaymentAdmin(ModelAdmin):
-    list_display = ('pk', 'invoice', 'amount', 'method', 'status', 'paid_at')
+    list_display = ('pk', 'rental', 'amount', 'method', 'status', 'paid_at')
     list_filter = ('status', 'method')
-    search_fields = ('reference', 'invoice__pk')
+    search_fields = ('external_ref', 'rental__pk')
     ordering = ('-created_at',)
     readonly_fields = ('created_at', 'updated_at')
+
+
+@admin.register(Expense)
+class ExpenseAdmin(ModelAdmin):
+    list_display = ('pk', 'category', 'amount', 'paid_from_cash', 'shift', 'created_at')
+    list_filter = ('category', 'paid_from_cash')
+    ordering = ('-created_at',)
+
+
+@admin.register(DailyReport)
+class DailyReportAdmin(ModelAdmin):
+    list_display = ('date', 'rentals_count', 'gross_income', 'expenses_total', 'net_profit')
+    ordering = ('-date',)

@@ -6,13 +6,15 @@ from django.db import IntegrityError, transaction
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 
+from apps.auths import verification
 from apps.auths.models import ClubUser
 
 EMAIL_TAKEN_MESSAGE = "The given email is already taken in our system"
 INVALID_CREDENTIALS_ERROR = "Credentials for the user are wrong"
 WRONG_PASSWORD_ERROR = "The current password is wrong"
 SAME_PASSWORD_ERROR = "The new password must differ from the current one"
-
+EMAIL_NOT_VERIFIED_ERROR="Email is not verified"
+INVALID_CODE_ERROR="Your code is invalid"
 
 class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
@@ -67,6 +69,8 @@ class LoginSerializer(serializers.Serializer):
             raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
         if not user.check_password(attrs['password']) or not user.is_active or user.deleted_at is not None:
             raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
+        if not user.is_email_verified:
+            raise PermissionError(EMAIL_NOT_VERIFIED_ERROR)
         attrs['user'] = user
         return attrs
 
@@ -113,5 +117,22 @@ class PasswordChangeSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClubUser
-        fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'address', 'role', 'preferred_language']
-        read_only_fields = ('id', 'email', 'role')
+        fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'address', 'role', 'preferred_language', 'is_email_verified']
+        read_only_fields = ('id', 'email', 'role', 'is_email_verified')
+
+class VerifyEmailSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    code = serializers.CharField(min_length=verification.CODE_LENGTH, max_length=verification.CODE_LENGTH)
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        user = ClubUser.objects.awaiting_verification().filter(email=attrs['email'].lower()).first()
+        if user is None or not verification.check_code(user.pk, attrs['code']):
+            raise serializers.ValidationError({'code': [INVALID_CODE_ERROR]})
+        attrs['user'] = user
+        return attrs
+
+    def save(self, **kwargs: Any) -> ClubUser:
+        user: ClubUser = self.validated_data['user']
+        user.is_email_verified = True
+        user.save(update_fields=['is_email_verified', 'updated_at'])
+        return user

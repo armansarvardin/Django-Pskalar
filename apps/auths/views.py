@@ -1,7 +1,9 @@
+from functools import partial
 from typing import Any
 
+from django.db import transaction
 from rest_framework import status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -10,8 +12,11 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from apps.auths import serializers
-from apps.auths.throttles import LoginRateThrottle, PasswordRateThrottle, RegisterRateThrottle
+from apps.auths import serializers, verification
+from apps.auths.models import ClubUser
+from apps.auths.tasks import send_verification_code
+from apps.auths.throttles import LoginRateThrottle, PasswordRateThrottle, RegisterRateThrottle, VerifyRateThrottle, \
+    ResendCodeRateThrottle
 from apps.auths.tokens import (
     ACCESS_TOKEN_HEADER,
     REFRESH_TOKEN_HEADER,
@@ -22,7 +27,7 @@ from apps.auths.tokens import (
 
 HTTP_GET_METHOD = "GET"
 HTTP_DELETE_METHOD = "DELETE"
-
+RESEND_ACCEPTED_MESSAGE = "some shit"
 
 class UserViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated]
@@ -37,8 +42,27 @@ class UserViewSet(viewsets.ViewSet):
     def register(self, request: Request) -> Response:
         serializer = serializers.RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        user = serializer.save()
+        transaction.on_commit(partial(send_verification_code.delay, user.pk))
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    @action(methods=['post'], detail=False, permission_classes=[AllowAny], throttle_classes=[VerifyRateThrottle])
+    def verify(self, request: Request) -> Response:
+        serializer = serializers.VerifyEmailSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return Response(serializers.UserSerializer(user).data, status=status.HTTP_200_OK)
+
+    @action(methods=['post'], detail=False, url_path='verify/resend',
+            permission_classes=[AllowAny], throttle_classes=[ResendCodeRateThrottle])
+    def resend_code(self, request: Request) -> Response:
+        serializer = serializers.ResendCodeSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data['email'].lower()
+        user = ClubUser.objects.awaiting_verification().filter(email=email).first()
+        if user is not None and verification.start_cooldown(user.pk):
+            send_verification_code.delay(user.pk)
+        return Response({'detail': RESEND_ACCEPTED_MESSAGE}, status=status.HTTP_202_ACCEPTED)
 
     @action(methods=['post'], detail=False, permission_classes=[AllowAny], throttle_classes=[LoginRateThrottle])
     def login(self, request: Request) -> Response:

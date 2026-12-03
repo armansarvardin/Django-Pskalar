@@ -1,13 +1,7 @@
 from rest_framework import viewsets, permissions
 
-from apps.finance.models import Invoice, Payment
-from apps.finance.serializers import InvoiceSerializer, PaymentSerializer
-
-
-class InvoiceViewSet(viewsets.ModelViewSet):
-    queryset = Invoice.objects.filter(deleted_at__isnull=True).prefetch_related('payments')
-    serializer_class = InvoiceSerializer
-    permission_classes = [permissions.IsAuthenticated]
+from apps.finance.models import Payment
+from apps.finance.serializers import PaymentSerializer
 
 
 class PaymentViewSet(viewsets.ModelViewSet):

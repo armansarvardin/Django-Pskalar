@@ -12,15 +12,6 @@ class Migration(migrations.Migration):
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
-    operations = [
-        migrations.AddField(
-            model_name='invoice',
-            name='customer_name',
-            field=models.CharField(blank=True, help_text='Walk-in customer name', max_length=100),
-        ),
-        migrations.AlterField(
-            model_name='invoice',
-            name='customer',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='invoices', to=settings.AUTH_USER_MODEL),
-        ),
-    ]
+    # Invoice was removed from 0001_initial; kept as a no-op so dependents
+    # (auths.0003) still resolve.
+    operations = []
