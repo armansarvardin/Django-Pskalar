@@ -1,11 +1,11 @@
 from rest_framework.routers import DefaultRouter
 
 from apps.finance.views import (
-    PaymentMethodViewSet,
-    ShiftViewSet,
-    PaymentViewSet,
-    ExpenseViewSet,
     DailyReportViewSet,
+    ExpenseViewSet,
+    PaymentMethodViewSet,
+    PaymentViewSet,
+    ShiftViewSet,
 )
 
 router = DefaultRouter()

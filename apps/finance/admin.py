@@ -2,7 +2,11 @@ from django.contrib import admin
 from unfold.admin import ModelAdmin
 
 from apps.finance.models import (
-    PaymentMethod, Shift, Payment, Expense, DailyReport,
+    DailyReport,
+    Expense,
+    Payment,
+    PaymentMethod,
+    Shift,
 )
 
 

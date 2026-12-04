@@ -1,7 +1,11 @@
 from rest_framework import serializers
 
 from apps.finance.models import (
-    PaymentMethod, Shift, Payment, Expense, DailyReport,
+    DailyReport,
+    Expense,
+    Payment,
+    PaymentMethod,
+    Shift,
 )
 
 
