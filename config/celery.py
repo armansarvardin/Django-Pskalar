@@ -13,4 +13,8 @@ app.conf.beat_schedule = {
         "task": "rental.expire_uncollected",
         "schedule": crontab(),  # Every minute, UTC
     },
+    "finance-daily-report": {
+        "task": "finance.generate_yesterday_report",
+        "schedule": crontab(hour=0, minute=10),  # Every day at 00:10, UTC
+    },
 }
