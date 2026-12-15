@@ -3,6 +3,7 @@ from django.db.models import QuerySet
 from django.http import HttpRequest
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
+from django.utils.translation import gettext, gettext_lazy as _
 from unfold.admin import ModelAdmin
 
 from apps.auths.models import ClubUser
@@ -31,9 +32,9 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     ordering = ('date_joined',)
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
-        ('Personal info', {'fields': ('first_name', 'last_name', 'phone_number', 'address')}),
-        ('Permissions', {'fields': ('role', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
-        ('Important dates', {'fields': ('last_login', 'date_joined', 'deleted_at')}),
+        (_('Personal info'), {'fields': ('first_name', 'last_name', 'phone_number', 'address', 'preferred_language')}),
+        (_('Permissions'), {'fields': ('role', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+        (_('Important dates'), {'fields': ('last_login', 'date_joined', 'deleted_at')}),
     )
     add_fieldsets = (
         (None, {
@@ -46,10 +47,14 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
         """Make "Delete selected" soft-delete too, like deleting one user."""
         queryset.soft_delete()
 
-    @admin.action(description='Restore selected users')
+    @admin.action(description=_('Restore selected users'))
     def restore_users(self, request: HttpRequest, queryset: QuerySet[ClubUser]) -> None:
         restored = 0
         for user in queryset.deleted():
             user.restore()
             restored += 1
-        self.message_user(request, f'Restored {restored} user(s).', messages.SUCCESS)
+        self.message_user(
+            request,
+            gettext('Restored %(count)s user(s).') % {'count': restored},
+            messages.SUCCESS,
+        )

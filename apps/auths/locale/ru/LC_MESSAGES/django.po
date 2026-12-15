@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Auths\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Auths"
+msgstr "Пользователи"
+
+msgid "club user"
+msgstr "пользователь"
+
+msgid "club users"
+msgstr "пользователи"
+
+msgid "Admin"
+msgstr "Администратор"
+
+msgid "Guest"
+msgstr "Гость"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "email"
+msgstr "эл. почта"
+
+msgid "phone number"
+msgstr "номер телефона"
+
+msgid "address"
+msgstr "адрес"
+
+msgid "role"
+msgstr "роль"
+
+msgid "Preferred language"
+msgstr "Предпочитаемый язык"
+
+msgid "Email verified"
+msgstr "Почта подтверждена"
+
+msgid "Restore selected users"
+msgstr "Восстановить выбранных пользователей"
+
+#, python-format
+msgid "Restored %(count)s user(s)."
+msgstr "Восстановлено пользователей: %(count)s."
+
+msgid "Personal info"
+msgstr "Персональная информация"
+
+msgid "Permissions"
+msgstr "Права доступа"
+
+msgid "Important dates"
+msgstr "Важные даты"

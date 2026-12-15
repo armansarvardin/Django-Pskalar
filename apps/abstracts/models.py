@@ -4,6 +4,7 @@ from typing import Any, Self
 # Django modules
 from django.db.models import DateTimeField, Model, QuerySet
 from django.utils import timezone as django_timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class SoftDeleteQuerySet(QuerySet):
@@ -33,14 +34,17 @@ class AbstractBaseModel(Model):
     """
 
     created_at = DateTimeField(
-        auto_now_add=True
+        auto_now_add=True,
+        verbose_name=_("created at"),
     )
     updated_at = DateTimeField(
-        auto_now=True
+        auto_now=True,
+        verbose_name=_("updated at"),
     )
     deleted_at = DateTimeField(
         null=True,
         blank=True,
+        verbose_name=_("deleted at"),
     )
 
     objects = SoftDeleteQuerySet.as_manager()

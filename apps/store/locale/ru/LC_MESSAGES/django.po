@@ -277,3 +277,63 @@ msgstr "Позиция продажи"
 #: apps/store/views.py:522
 msgid "Items can be removed only from an open sale."
 msgstr "Удалять позиции можно только из открытой продажи."
+
+#: apps/store/admin.py
+msgid "Products"
+msgstr "Товары"
+
+#: apps/store/admin.py
+msgid "Search by name or exact SKU"
+msgstr "Поиск по названию или точному артикулу"
+
+#: apps/store/admin.py
+msgid "Description"
+msgstr "Описание"
+
+#: apps/store/admin.py
+msgid "Price and stock"
+msgstr "Цена и остаток"
+
+#: apps/store/admin.py
+msgid "Dates"
+msgstr "Даты"
+
+#: apps/store/admin.py
+msgid "Stock status"
+msgstr "Статус остатка"
+
+#: apps/store/admin.py
+msgid "Low"
+msgstr "Мало"
+
+#: apps/store/admin.py
+msgid "OK"
+msgstr "Достаточно"
+
+#: apps/store/admin.py
+msgid "Subtotal"
+msgstr "Сумма"
+
+#: apps/store/admin.py
+msgid "Items"
+msgstr "Позиции"
+
+#: apps/store/admin.py
+msgid "Total"
+msgstr "Итого"
+
+#: apps/store/apps.py
+msgid "Store"
+msgstr "Магазин"
+
+#: apps/store/filters.py
+msgid "stock level"
+msgstr "уровень остатка"
+
+#: apps/store/filters.py
+msgid "Low stock"
+msgstr "Заканчивается"
+
+#: apps/store/filters.py
+msgid "Enough"
+msgstr "Достаточно"

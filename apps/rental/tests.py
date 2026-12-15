@@ -165,6 +165,41 @@ class RentalAdminTests(TestCase):
         response = self.client.get('/admin/rental/rentalitem/')
         self.assertEqual(response.status_code, 200)
 
+    def test_empty_rental_item_shows_errors(self):
+        response = self.client.post('/admin/rental/rentalitem/add/', {})
+        self.assertEqual(response.status_code, 200)
+        errors = response.context['adminform'].form.errors
+        self.assertIn('console', errors)
+        self.assertIn('rental', errors)
+
+    def rental_form(self, **dates):
+        console = Console.objects.create(
+            name='PS5', platform=Console.Platform.PS5, serial_number='SN-ADMIN',
+        )
+        price = ConsolePrice.objects.create(
+            console=console, name='1 hour', duration_minutes=60, price=Decimal('500'),
+        )
+        return {
+            'status': 'Pending', 'deposit_amount': '0',
+            'items-TOTAL_FORMS': '1', 'items-INITIAL_FORMS': '0',
+            'items-0-console': console.pk, 'items-0-pricing': price.pk,
+            'items-0-unit_minutes': '60', 'items-0-unit_price': '500',
+            **dates,
+        }
+
+    def test_create_rental_together_with_item(self):
+        response = self.client.post('/admin/rental/rental/add/', self.rental_form(
+            start_at_0='2030-01-01', start_at_1='10:00:00',
+            end_at_0='2030-01-01', end_at_1='12:00:00',
+        ))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(RentalItem.objects.count(), 1)
+
+    def test_rental_with_item_but_no_dates_shows_errors(self):
+        response = self.client.post('/admin/rental/rental/add/', self.rental_form())
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('start_at', response.context['adminform'].form.errors)
+
 
 class RentalAPITests(TestCase):
     def setUp(self):

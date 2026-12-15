@@ -3,7 +3,12 @@ import os
 from celery import Celery
 from celery.schedules import crontab
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+from settings.conf import ENV_ID
+
+
+assert ENV_ID, "Environmental value is not set"
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"settings.env.{ENV_ID}")
 
 app = Celery("pskalar")
 app.config_from_object("django.conf:settings", namespace="CELERY")
@@ -17,7 +22,7 @@ app.conf.beat_schedule = {
         "task": "finance.generate_yesterday_report",
         "schedule": crontab(hour=0, minute=10),  # Every day at 00:10, UTC
     },
-     "store-daily-report": {
+    "store-daily-report": {
         "task": "store.send_daily_report",
         "schedule": crontab(hour=4, minute=0),  # 04:00 UTC = 09:00 in Astana
     },

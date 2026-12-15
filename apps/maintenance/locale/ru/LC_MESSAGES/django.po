@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Maintenance\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Maintenance"
+msgstr "Обслуживание"
+
+msgid "Open"
+msgstr "Открыта"
+
+msgid "In progress"
+msgstr "В работе"
+
+msgid "Completed"
+msgstr "Завершена"
+
+msgid "Canceled"
+msgstr "Отменена"
+
+msgctxt "priority"
+msgid "Low"
+msgstr "Низкий"
+
+msgctxt "priority"
+msgid "Normal"
+msgstr "Обычный"
+
+msgctxt "priority"
+msgid "High"
+msgstr "Высокий"
+
+msgctxt "priority"
+msgid "Urgent"
+msgstr "Срочный"
+
+msgid "console"
+msgstr "консоль"
+
+msgid "The console that needs repair or inspection."
+msgstr "Консоль, которой нужен ремонт или проверка."
+
+msgid "reported by"
+msgstr "кто сообщил"
+
+msgid "The signed-in user who reported the problem."
+msgstr "Пользователь, который сообщил о проблеме."
+
+msgid "assigned to"
+msgstr "исполнитель"
+
+msgid "The staff member responsible for the repair."
+msgstr "Сотрудник, ответственный за ремонт."
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "description"
+msgstr "описание"
+
+msgid "Describe the problem or the inspection that is needed."
+msgstr "Опишите проблему или необходимую проверку."
+
+msgid "status"
+msgstr "статус"
+
+msgid "priority"
+msgstr "приоритет"
+
+msgid "resolution notes"
+msgstr "заметки о решении"
+
+msgid "What was repaired or checked before closing the ticket."
+msgstr "Что было отремонтировано или проверено перед закрытием заявки."
+
+msgid "translations"
+msgstr "переводы"
+
+msgid "Optional Russian and Kazakh translations for title, description, and resolution notes."
+msgstr "Необязательные переводы заголовка, описания и заметок о решении на русский и казахский."
+
+msgid "last reminder sent at"
+msgstr "последнее напоминание"
+
+msgid "When the last overdue reminder was sent to the technician."
+msgstr "Когда технику было отправлено последнее напоминание о просрочке."
+
+msgid "maintenance ticket"
+msgstr "заявка на обслуживание"
+
+msgid "maintenance tickets"
+msgstr "заявки на обслуживание"
+
+#, python-format
+msgid "Ticket #%(id)s: %(title)s"
+msgstr "Заявка №%(id)s: %(title)s"
+
+#, python-format
+msgid "Add a translation for each required language: %(fields)s"
+msgstr "Добавьте перевод для каждого обязательного языка: %(fields)s"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Kazakh"
+msgstr "Казахский"
+
+msgid "user"
+msgstr "пользователь"
+
+msgid "preferred language"
+msgstr "предпочитаемый язык"
+
+msgid "maintenance profile"
+msgstr "языковая настройка"
+
+msgid "maintenance profiles"
+msgstr "языковые настройки"
+
+msgid "created at"
+msgstr "дата создания"
+
+msgid "updated at"
+msgstr "дата изменения"
+
+msgid "Problem"
+msgstr "Проблема"
+
+msgid "Translations"
+msgstr "Переводы"
+
+msgid "Work status"
+msgstr "Ход работы"
+
+msgid "People"
+msgstr "Участники"
+
+msgid "Timestamps"
+msgstr "Даты создания и изменения"

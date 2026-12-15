@@ -275,3 +275,63 @@ msgstr "Сату позициясы"
 #: apps/store/views.py:522
 msgid "Items can be removed only from an open sale."
 msgstr "Позицияларды тек ашық сатудан алып тастауға болады."
+
+#: apps/store/admin.py
+msgid "Products"
+msgstr "Тауарлар"
+
+#: apps/store/admin.py
+msgid "Search by name or exact SKU"
+msgstr "Атауы немесе нақты артикул бойынша іздеу"
+
+#: apps/store/admin.py
+msgid "Description"
+msgstr "Сипаттамасы"
+
+#: apps/store/admin.py
+msgid "Price and stock"
+msgstr "Бағасы және қалдығы"
+
+#: apps/store/admin.py
+msgid "Dates"
+msgstr "Күні мен уақыты"
+
+#: apps/store/admin.py
+msgid "Stock status"
+msgstr "Қалдық күйі"
+
+#: apps/store/admin.py
+msgid "Low"
+msgstr "Аз"
+
+#: apps/store/admin.py
+msgid "OK"
+msgstr "Жеткілікті"
+
+#: apps/store/admin.py
+msgid "Subtotal"
+msgstr "Сомасы"
+
+#: apps/store/admin.py
+msgid "Items"
+msgstr "Позициялар"
+
+#: apps/store/admin.py
+msgid "Total"
+msgstr "Барлығы"
+
+#: apps/store/apps.py
+msgid "Store"
+msgstr "Дүкен"
+
+#: apps/store/filters.py
+msgid "stock level"
+msgstr "қалдық деңгейі"
+
+#: apps/store/filters.py
+msgid "Low stock"
+msgstr "Таусылып барады"
+
+#: apps/store/filters.py
+msgid "Enough"
+msgstr "Жеткілікті"

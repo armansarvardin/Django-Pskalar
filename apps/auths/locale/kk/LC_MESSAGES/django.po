@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Auths\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "Auths"
+msgstr "Пайдаланушылар"
+
+msgid "club user"
+msgstr "пайдаланушы"
+
+msgid "club users"
+msgstr "пайдаланушылар"
+
+msgid "Admin"
+msgstr "Әкімші"
+
+msgid "Guest"
+msgstr "Қонақ"
+
+msgid "Owner"
+msgstr "Иесі"
+
+msgid "email"
+msgstr "эл. пошта"
+
+msgid "phone number"
+msgstr "телефон нөмірі"
+
+msgid "address"
+msgstr "мекенжай"
+
+msgid "role"
+msgstr "рөлі"
+
+msgid "Preferred language"
+msgstr "Таңдаулы тіл"
+
+msgid "Email verified"
+msgstr "Пошта расталды"
+
+msgid "Restore selected users"
+msgstr "Таңдалған пайдаланушыларды қалпына келтіру"
+
+#, python-format
+msgid "Restored %(count)s user(s)."
+msgstr "Қалпына келтірілген пайдаланушылар: %(count)s."
+
+msgid "Personal info"
+msgstr "Жеке ақпарат"
+
+msgid "Permissions"
+msgstr "Рұқсаттар"
+
+msgid "Important dates"
+msgstr "Маңызды күндер"

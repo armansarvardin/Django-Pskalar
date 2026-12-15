@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Admin\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: settings/base.py:97
+msgid "English"
+msgstr "Ағылшын тілі"
+
+#: settings/base.py:98
+msgid "Russian"
+msgstr "Орыс тілі"
+
+#: settings/base.py:99
+msgid "Kazakh"
+msgstr "Қазақ тілі"
+
+#: settings/conf.py:104 settings/conf.py:108
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+#: settings/conf.py:115
+msgid "Rental"
+msgstr "Жалға алу"
+
+#: settings/conf.py:119
+msgid "Consoles"
+msgstr "Консольдер"
+
+#: settings/conf.py:124
+msgid "Console Prices"
+msgstr "Консоль бағалары"
+
+#: settings/conf.py:129
+msgid "Rentals"
+msgstr "Жалға алу тапсырыстары"
+
+#: settings/conf.py:134
+msgid "Rental Items"
+msgstr "Жалға алу тармақтары"
+
+#: settings/conf.py:141
+msgid "Finance"
+msgstr "Қаржы"
+
+#: settings/conf.py:145
+msgid "Shifts"
+msgstr "Ауысымдар"
+
+#: settings/conf.py:150
+msgid "Payments"
+msgstr "Төлемдер"
+
+#: settings/conf.py:155
+msgid "Expenses"
+msgstr "Шығындар"
+
+#: settings/conf.py:162
+msgid "Maintenance"
+msgstr "Техникалық қызмет"
+
+#: settings/conf.py:166
+msgid "Maintenance Tickets"
+msgstr "Қызмет көрсету өтінімдері"
+
+#: settings/conf.py:171
+msgid "Language Preferences"
+msgstr "Тіл баптаулары"
+
+#: settings/conf.py:178
+msgid "Store"
+msgstr "Дүкен"
+
+#: settings/conf.py:182
+msgid "Categories"
+msgstr "Санаттар"
+
+#: settings/conf.py:187
+msgid "Products"
+msgstr "Тауарлар"
+
+#: settings/conf.py:192
+msgid "Sales"
+msgstr "Сатулар"
