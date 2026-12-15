@@ -65,7 +65,7 @@ class Console(AbstractBaseModel):
             rental__start_at__lt=end_at,
             rental__end_at__gt=start_at,
         )
-        if exclude_rental is not None:
+        if exclude_rental is not None and exclude_rental.pk is not None:
             qs = qs.exclude(rental=exclude_rental)
         return not qs.exists()
 
@@ -230,6 +230,9 @@ class RentalItem(AbstractBaseModel):
 
     def clean(self) -> None:
         super().clean()
+        if not hasattr(self, "console") or not hasattr(self, "rental"):
+            return  # The form already reports the missing field.
+
         existing_item = (
             self.pk is not None
             and RentalItem.objects.filter(
@@ -244,6 +247,9 @@ class RentalItem(AbstractBaseModel):
 
         if not existing_item and self.console.status != Console.Status.AVAILABLE:
             raise ValidationError({"console": _("A console is not available")})
+
+        if self.rental.start_at is None or self.rental.end_at is None:
+            return  # The rental form already reports the missing dates.
 
         if not self.console.is_free_between(
             self.rental.start_at, self.rental.end_at, exclude_rental=self.rental

@@ -1,12 +1,13 @@
 from django.contrib.admin import ModelAdmin, SimpleListFilter
 from django.db.models import QuerySet
 from django.http import HttpRequest
+from django.utils.translation import gettext_lazy
 
 from apps.store.models import Product
 
 class LowStockFilter(SimpleListFilter):
 
-    title = "stock level"
+    title = gettext_lazy("stock level")
     parameter_name = "stock_level"
 
     LOW_KEY = "low"
@@ -18,8 +19,8 @@ class LowStockFilter(SimpleListFilter):
             model_admin: ModelAdmin,
         ) -> list[tuple[str, str]]:
         return [
-            (self.LOW_KEY, "Low stock"),
-            (self.ENOUGH_KEY, "Enough"),
+            (self.LOW_KEY, gettext_lazy("Low stock")),
+            (self.ENOUGH_KEY, gettext_lazy("Enough")),
         ]
 
     def queryset(

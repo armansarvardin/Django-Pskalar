@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 
 from apps.maintenance.models import MaintenanceProfile, MaintenanceTicket
@@ -40,9 +41,9 @@ class MaintenanceTicketAdmin(ModelAdmin):
         'last_reminder_sent_at',
     )
     fieldsets = (
-        ('Problem', {'fields': ('console', 'title', 'description', 'priority')}),
-        ('Translations', {'fields': ('translations',)}),
-        ('Work status', {
+        (_('Problem'), {'fields': ('console', 'title', 'description', 'priority')}),
+        (_('Translations'), {'fields': ('translations',)}),
+        (_('Work status'), {
             'fields': (
                 'status',
                 'assigned_to',
@@ -50,6 +51,6 @@ class MaintenanceTicketAdmin(ModelAdmin):
                 'last_reminder_sent_at',
             ),
         }),
-        ('People', {'fields': ('reported_by',)}),
-        ('Timestamps', {'fields': ('created_at', 'updated_at', 'deleted_at')}),
+        (_('People'), {'fields': ('reported_by',)}),
+        (_('Timestamps'), {'fields': ('created_at', 'updated_at', 'deleted_at')}),
     )

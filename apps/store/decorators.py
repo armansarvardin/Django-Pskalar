@@ -37,7 +37,7 @@ def find_queryset_object_by_query_pk(queryset: QuerySet, entity_name: str) -> Ca
                         "detail": gettext("%(entity)s with ID %(pk)s hasn't been found.")
                         % {"entity": entity_name, "pk": pk}
                     },
-                    status=HTTP_400_BAD_REQUEST,
+                    status=HTTP_404_NOT_FOUND,
                 )
 
             self.check_object_permissions(request, obj)

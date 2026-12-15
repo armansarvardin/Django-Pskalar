@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Admin\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: settings/base.py:97
+msgid "English"
+msgstr "Английский"
+
+#: settings/base.py:98
+msgid "Russian"
+msgstr "Русский"
+
+#: settings/base.py:99
+msgid "Kazakh"
+msgstr "Казахский"
+
+#: settings/conf.py:104 settings/conf.py:108
+msgid "Users"
+msgstr "Пользователи"
+
+#: settings/conf.py:115
+msgid "Rental"
+msgstr "Аренда"
+
+#: settings/conf.py:119
+msgid "Consoles"
+msgstr "Консоли"
+
+#: settings/conf.py:124
+msgid "Console Prices"
+msgstr "Цены на консоли"
+
+#: settings/conf.py:129
+msgid "Rentals"
+msgstr "Заказы на аренду"
+
+#: settings/conf.py:134
+msgid "Rental Items"
+msgstr "Позиции аренды"
+
+#: settings/conf.py:141
+msgid "Finance"
+msgstr "Финансы"
+
+#: settings/conf.py:145
+msgid "Shifts"
+msgstr "Смены"
+
+#: settings/conf.py:150
+msgid "Payments"
+msgstr "Платежи"
+
+#: settings/conf.py:155
+msgid "Expenses"
+msgstr "Расходы"
+
+#: settings/conf.py:162
+msgid "Maintenance"
+msgstr "Обслуживание"
+
+#: settings/conf.py:166
+msgid "Maintenance Tickets"
+msgstr "Заявки на обслуживание"
+
+#: settings/conf.py:171
+msgid "Language Preferences"
+msgstr "Языковые настройки"
+
+#: settings/conf.py:178
+msgid "Store"
+msgstr "Магазин"
+
+#: settings/conf.py:182
+msgid "Categories"
+msgstr "Категории"
+
+#: settings/conf.py:187
+msgid "Products"
+msgstr "Товары"
+
+#: settings/conf.py:192
+msgid "Sales"
+msgstr "Продажи"

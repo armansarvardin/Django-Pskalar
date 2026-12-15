@@ -45,21 +45,22 @@ class CustomUserManager(BaseUserManager.from_queryset(ClubUserQuerySet)):  # typ
 class ClubUser(AbstractUser, AbstractBaseModel):
     """Custom user model that logs in by email and supports soft-delete."""
     class UserRole(TextChoices):
-        ADMIN = "admin"
-        GUEST = "guest"
-        OWNER = "owner"
+        ADMIN = "admin", _("Admin")
+        GUEST = "guest", _("Guest")
+        OWNER = "owner", _("Owner")
 
     username = None
-    email = EmailField(unique=True)
-    phone_number = CharField(max_length=20, blank=True)
-    address = CharField(max_length=255, blank=True)
+    email = EmailField(unique=True, verbose_name=_('email'))
+    phone_number = CharField(max_length=20, blank=True, verbose_name=_('phone number'))
+    address = CharField(max_length=255, blank=True, verbose_name=_('address'))
     preferred_language = CharField(
         max_length=10, choices=settings.LANGUAGES, default='en', verbose_name=_('Preferred language'),
     )
     role = CharField(
         max_length=10,
         choices=UserRole,
-        default=UserRole.GUEST
+        default=UserRole.GUEST,
+        verbose_name=_('role'),
     )
     is_email_verified = BooleanField(default=True, verbose_name=_("Email verified"))
 
@@ -69,6 +70,8 @@ class ClubUser(AbstractUser, AbstractBaseModel):
     objects = CustomUserManager()
 
     class Meta:
+        verbose_name = _('club user')
+        verbose_name_plural = _('club users')
         ordering = ['date_joined']
 
     def __str__(self) -> str:

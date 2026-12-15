@@ -2,10 +2,12 @@ from decimal import Decimal
 
 from django.contrib.admin import display, register
 from django.http import HttpRequest
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
+from django.utils.translation import gettext, gettext_lazy
 from unfold.admin import ModelAdmin, TabularInline
 
 from apps.store.filters import LowStockFilter
+from apps.store.forms import CategoryAdminForm, ProductAdminForm
 from apps.store.models import Category, Product, Sale, SaleItem
 
 
@@ -22,19 +24,20 @@ class StoreBaseAdmin(ModelAdmin):
 
 @register(Category)
 class CategoryAdmin(StoreBaseAdmin):
+    form = CategoryAdminForm
     list_display = ("id", "name", "products_count", "created_at")
     list_display_links = ("id", "name")
     search_fields = ("name",)
     readonly_fields = ("created_at", "updated_at", "deleted_at")
-    fields = ("name_en", "name_ru", "name_kk", "created_at", "updated_at", "deleted_at")  # ← new
+    fields = ("name_en", "name_ru", "name_kk", "created_at", "updated_at", "deleted_at") 
 
-    @display(description="Products")
+    @display(description=gettext_lazy("Products"))
     def products_count(self, obj: Category) -> int:
-        return obj.products.filter(deleted_at__isnull=True).count()  # ← changed
-
+        return obj.products.filter(deleted_at__isnull=True).count() 
 @register(Product)
 class ProductAdmin(StoreBaseAdmin):
 
+    form = ProductAdminForm
     list_display = (
         "id",
         "name",
@@ -46,18 +49,18 @@ class ProductAdmin(StoreBaseAdmin):
         "is_active",
     )
     list_display_links = ("id", "name")
-    list_editable = ("price", "is_active")  # ← changed: no "stock"
+    list_editable = ("price", "is_active") 
     list_filter = ("category", "is_active", LowStockFilter)
     search_fields = ("name", "=sku")
-    search_help_text = "Search by name or exact SKU"
+    search_help_text = gettext_lazy("Search by name or exact SKU")
     list_per_page = 50
-    readonly_fields = ("stock", "created_at", "updated_at", "deleted_at")  # ← changed: + "stock"
+    readonly_fields = ("stock", "created_at", "updated_at", "deleted_at") 
     fieldsets = (
-        ("Product", {"fields": ("category", "name_en", "name_ru", "name_kk", "sku")}),  # ← changed
-        ("Description", {"fields": ("description_en", "description_ru", "description_kk")}),  # ← new
-        ("Price and stock", {"fields": ("price", "stock", "is_active")}),
+        (gettext_lazy("Product"), {"fields": ("category", "name_en", "name_ru", "name_kk", "sku")}), 
+        (gettext_lazy("Description"), {"fields": ("description_en", "description_ru", "description_kk")}), 
+        (gettext_lazy("Price and stock"), {"fields": ("price", "stock", "is_active")}),
         (
-            "Dates",
+            gettext_lazy("Dates"),
             {
                 "fields": ("created_at", "updated_at", "deleted_at"),
                 "classes": ("collapse",),
@@ -65,24 +68,24 @@ class ProductAdmin(StoreBaseAdmin):
         ),
     )
 
-    @display(description="Stock status")
+    @display(description=gettext_lazy("Stock status"))
     def stock_status(self, obj: Product) -> str:
         if obj.is_low_stock:
-            return mark_safe('<b style="color: red;">Low</b>')
-        return mark_safe('<b style="color: green;">OK</b>')
+            return format_html('<b style="color: red;">{}</b>', gettext("Low"))
+        return format_html('<b style="color: green;">{}</b>', gettext("OK"))
 
 
 class SaleItemInline(TabularInline):
     model = SaleItem
-    extra = 0  # ← changed
-    can_delete = False  # ← new
-    fields = ("product", "quantity", "unit_price", "show_subtotal", "deleted_at")  # ← changed: + "deleted_at"
-    readonly_fields = fields  # ← changed: everything read-only
+    extra = 0 
+    can_delete = False 
+    fields = ("product", "quantity", "unit_price", "show_subtotal", "deleted_at")
+    readonly_fields = fields
 
-    def has_add_permission(self, request: HttpRequest, obj: object = None) -> bool:  # ← new
+    def has_add_permission(self, request: HttpRequest, obj: object = None) -> bool:
         return False
 
-    @display(description="Subtotal")
+    @display(description=gettext_lazy("Subtotal"))
     def show_subtotal(self, obj: SaleItem) -> Decimal | str:
         if obj.unit_price is None:
             return "-"
@@ -101,15 +104,15 @@ class SaleAdmin(StoreBaseAdmin):
         "status",
     )
     list_display_links = ("id", "created_at")
-    list_filter = ("status",)  # ← new
+    list_filter = ("status",)
     search_fields = ("=id", "note")
     date_hierarchy = "created_at"
     inlines = (SaleItemInline,)
-    readonly_fields = ("status", "show_total", "created_at", "updated_at", "deleted_at")  # ← changed: + "status"
+    readonly_fields = ("status", "show_total", "created_at", "updated_at", "deleted_at")
     fieldsets = (
-        ("Sale", {"fields": ("cashier", "customer", "status", "show_total", "note")}),
+        (gettext_lazy("Sale"), {"fields": ("cashier", "customer", "status", "show_total", "note")}),
         (
-            "Dates",
+            gettext_lazy("Dates"),
             {
                 "fields": ("created_at", "updated_at", "deleted_at"),
                 "classes": ("collapse",),
@@ -117,11 +120,11 @@ class SaleAdmin(StoreBaseAdmin):
         ),
     )
 
-    @display(description="Items")
+    @display(description=gettext_lazy("Items"))
     def items_count(self, obj: Sale) -> int:
-        return len(obj.active_items)  # ← changed
+        return len(obj.active_items)
 
-    @display(description="Total")
+    @display(description=gettext_lazy("Total"))
     def show_total(self, obj: Sale) -> Decimal | str:
         if obj.pk is None:
             return "-"

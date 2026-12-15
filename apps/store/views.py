@@ -463,7 +463,7 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
                 unit_price=product.price,
             )
         if product.is_low_stock:
-            transaction.on_commit(lambda: notify_low_stock(product.pk))
+            transaction.on_commit(lambda: notify_low_stock.delay(product.pk))
 
         return self.get_drf_response(
             request=request,

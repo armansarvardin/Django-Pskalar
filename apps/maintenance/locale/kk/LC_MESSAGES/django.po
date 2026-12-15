@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar Maintenance\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "Maintenance"
+msgstr "Техникалық қызмет"
+
+msgid "Open"
+msgstr "Ашық"
+
+msgid "In progress"
+msgstr "Орындалуда"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Canceled"
+msgstr "Бас тартылды"
+
+msgctxt "priority"
+msgid "Low"
+msgstr "Төмен"
+
+msgctxt "priority"
+msgid "Normal"
+msgstr "Қалыпты"
+
+msgctxt "priority"
+msgid "High"
+msgstr "Жоғары"
+
+msgctxt "priority"
+msgid "Urgent"
+msgstr "Шұғыл"
+
+msgid "console"
+msgstr "консоль"
+
+msgid "The console that needs repair or inspection."
+msgstr "Жөндеу немесе тексеру қажет консоль."
+
+msgid "reported by"
+msgstr "хабарлаған"
+
+msgid "The signed-in user who reported the problem."
+msgstr "Ақау туралы хабарлаған пайдаланушы."
+
+msgid "assigned to"
+msgstr "орындаушы"
+
+msgid "The staff member responsible for the repair."
+msgstr "Жөндеуге жауапты қызметкер."
+
+msgid "title"
+msgstr "тақырыбы"
+
+msgid "description"
+msgstr "сипаттамасы"
+
+msgid "Describe the problem or the inspection that is needed."
+msgstr "Ақауды немесе қажетті тексеруді сипаттаңыз."
+
+msgid "status"
+msgstr "мәртебесі"
+
+msgid "priority"
+msgstr "басымдығы"
+
+msgid "resolution notes"
+msgstr "шешім туралы жазбалар"
+
+msgid "What was repaired or checked before closing the ticket."
+msgstr "Өтінім жабылғанға дейін не жөнделді немесе тексерілді."
+
+msgid "translations"
+msgstr "аудармалар"
+
+msgid "Optional Russian and Kazakh translations for title, description, and resolution notes."
+msgstr "Тақырыптың, сипаттаманың және шешім жазбаларының орысша және қазақша аудармалары (міндетті емес)."
+
+msgid "last reminder sent at"
+msgstr "соңғы еске салу"
+
+msgid "When the last overdue reminder was sent to the technician."
+msgstr "Техникке мерзімі өткені туралы соңғы еске салу жіберілген уақыт."
+
+msgid "maintenance ticket"
+msgstr "қызмет көрсету өтінімі"
+
+msgid "maintenance tickets"
+msgstr "қызмет көрсету өтінімдері"
+
+#, python-format
+msgid "Ticket #%(id)s: %(title)s"
+msgstr "Өтінім №%(id)s: %(title)s"
+
+#, python-format
+msgid "Add a translation for each required language: %(fields)s"
+msgstr "Әр міндетті тілге аударма қосыңыз: %(fields)s"
+
+msgid "English"
+msgstr "Ағылшын тілі"
+
+msgid "Russian"
+msgstr "Орыс тілі"
+
+msgid "Kazakh"
+msgstr "Қазақ тілі"
+
+msgid "user"
+msgstr "пайдаланушы"
+
+msgid "preferred language"
+msgstr "таңдаулы тіл"
+
+msgid "maintenance profile"
+msgstr "тіл баптауы"
+
+msgid "maintenance profiles"
+msgstr "тіл баптаулары"
+
+msgid "created at"
+msgstr "құрылған уақыты"
+
+msgid "updated at"
+msgstr "жаңартылған уақыты"
+
+msgid "Problem"
+msgstr "Ақау"
+
+msgid "Translations"
+msgstr "Аудармалар"
+
+msgid "Work status"
+msgstr "Жұмыс барысы"
+
+msgid "People"
+msgstr "Қатысушылар"
+
+msgid "Timestamps"
+msgstr "Жасалған және өзгертілген уақыт"

@@ -1,0 +1,817 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PSkalar: strings missing in Django, Unfold and simplejwt\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "- Select an option -"
+msgstr "- Нұсқаны таңдаңыз -"
+
+msgid "Select record"
+msgstr "Жазбаны таңдау"
+
+msgid "Select action"
+msgstr "Әрекетті таңдаңыз"
+
+msgid "Select action to run"
+msgstr "Орындалатын әрекетті таңдаңыз"
+
+msgid "Run the selected action"
+msgstr "Таңдалған әрекетті орындау"
+
+msgid "Select value"
+msgstr "Мәнді таңдаңыз"
+
+msgid "Value"
+msgstr "Мәні"
+
+msgid "From"
+msgstr "Бастап"
+
+msgid "To"
+msgstr "Дейін"
+
+msgid "Date from"
+msgstr "Басталу күні"
+
+msgid "Date to"
+msgstr "Аяқталу күні"
+
+msgid "Date"
+msgstr "Күні"
+
+msgid "Not enough data."
+msgstr "Деректер жеткіліксіз."
+
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s "
+
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "Пайдаланушыны құрғаннан кейін оның басқа баптауларын өзгерте аласыз."
+
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? All of the following related items will be deleted:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жоюға сенімдісіз бе? Келесі байланысты нысандардың бәрі де жойылады:"
+
+#, python-format
+msgid "Deleting the %(object_name)s '%(escaped_object)s' would require deleting the following protected related objects:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жою үшін келесі қорғалған байланысты нысандарды жою қажет:"
+
+#, python-format
+msgid "Deleting the %(object_name)s '%(escaped_object)s' would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жою байланысты нысандарды да жояды, бірақ сізде келесі нысан түрлерін жоюға рұқсат жоқ:"
+
+msgid "Available shortcuts"
+msgstr "Қолжетімді пернелер тіркесімдері"
+
+msgid "Global shortcuts"
+msgstr "Жалпы пернелер тіркесімдері"
+
+msgid "Changelist shortcuts"
+msgstr "Тізімге арналған пернелер тіркесімдері"
+
+msgid "Command tool shortcuts"
+msgstr "Командалар терезесінің пернелер тіркесімдері"
+
+msgid "Open command tool"
+msgstr "Командалар терезесін ашу"
+
+msgid "Open shortcuts list"
+msgstr "Пернелер тіркесімдерінің тізімін ашу"
+
+msgid "Toggle sidebar"
+msgstr "Бүйірлік тақтаны көрсету немесе жасыру"
+
+msgid "Toggle dark/light mode"
+msgstr "Қараңғы/жарық тақырыпты ауыстыру"
+
+msgid "Toggle filter"
+msgstr "Сүзгіні көрсету немесе жасыру"
+
+msgid "Create new record"
+msgstr "Жаңа жазба құру"
+
+msgid "Open selection"
+msgstr "Таңдалғанды ашу"
+
+msgid "Open selection in new tab"
+msgstr "Таңдалғанды жаңа қойындыда ашу"
+
+msgid "Navigate"
+msgstr "Жылжу"
+
+msgid "Select"
+msgstr "Таңдау"
+
+msgid "Type to search"
+msgstr "Іздеу үшін мәтін енгізіңіз"
+
+msgid "Recent searches"
+msgstr "Соңғы іздеулер"
+
+msgid "Nothing matched your search"
+msgstr "Сұрауыңыз бойынша ештеңе табылмады"
+
+msgid "Search apps and models..."
+msgstr "Қолданбалар мен модельдерді іздеу..."
+
+msgid "Dark"
+msgstr "Қараңғы"
+
+msgid "Light"
+msgstr "Жарық"
+
+msgid "System"
+msgstr "Жүйелік"
+
+msgid "True"
+msgstr "Иә"
+
+msgid "False"
+msgstr "Жоқ"
+
+msgid "This item will be deleted."
+msgstr "Бұл нысан жойылады."
+
+msgid "Click to cancel"
+msgstr "Болдырмау үшін басыңыз"
+
+msgid "Cancel"
+msgstr "Болдырмау"
+
+msgid "No results found"
+msgstr "Ештеңе табылмады"
+
+msgid "This page yielded into no results."
+msgstr "Бұл бетте нәтиже жоқ."
+
+msgid "Reset filters"
+msgstr "Сүзгілерді тазалау"
+
+msgid "Apply Filters"
+msgstr "Сүзгілерді қолдану"
+
+msgid "No data"
+msgstr "Деректер жоқ"
+
+msgid "All applications"
+msgstr "Барлық қолданбалар"
+
+msgid "Forgotten your password or username?"
+msgstr "Құпия сөзді немесе пайдаланушы атын ұмыттыңыз ба?"
+
+msgid "Welcome back to"
+msgstr "Қайта қош келдіңіз:"
+
+msgid "Welcome"
+msgstr "Қош келдіңіз"
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Сіз әкімші панелінен сәтті шықтыңыз"
+
+msgid "Return to site"
+msgstr "Сайтқа оралу"
+
+msgid "Toggle password visibility"
+msgstr "Құпия сөзді көрсету немесе жасыру"
+
+msgid "Record picture"
+msgstr "Жазба суреті"
+
+msgid "Click to download"
+msgstr "Жүктеп алу үшін басыңыз"
+
+msgid "Image preview"
+msgstr "Суретті алдын ала қарау"
+
+msgid "Choose file to upload"
+msgstr "Жүктелетін файлды таңдаңыз"
+
+msgid "Go back"
+msgstr "Артқа"
+
+msgid "Previous"
+msgstr "Алдыңғы"
+
+msgid "Next"
+msgstr "Келесі"
+
+msgid "General"
+msgstr "Негізгі"
+
+msgid "Add row"
+msgstr "Жол қосу"
+
+msgid "Select currency"
+msgstr "Валютаны таңдаңыз"
+
+msgid "Token Blacklist"
+msgstr "Токендердің қара тізімі"
+
+msgid "Blacklisted Token"
+msgstr "қара тізімдегі токен"
+
+msgid "Blacklisted Tokens"
+msgstr "қара тізімдегі токендер"
+
+msgid "Outstanding Token"
+msgstr "берілген токен"
+
+msgid "Outstanding Tokens"
+msgstr "берілген токендер"
+
+msgid "Logout"
+msgstr "Шығу"
+
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "«%(field_name)s» бойынша сүзгі"
+
+#, python-format
+msgid "…and %(count)d more object."
+msgid_plural "…and %(count)d more objects."
+msgstr[0] "…және тағы %(count)d нысан."
+msgstr[1] "…және тағы %(count)d нысан."
+
+#, python-format
+msgid "\n            Found <span class=\"font-medium text-important\">%(counter)s</span> result in %(time)s seconds\n        "
+msgid_plural "\n            Found <span class=\"font-medium text-important\">%(counter)s</span> results in %(time)s seconds\n        "
+msgstr[0] "\n            Табылды: <span class=\"font-medium text-important\">%(counter)s</span>, %(time)s сек.\n        "
+msgstr[1] "\n            Табылды: <span class=\"font-medium text-important\">%(counter)s</span>, %(time)s сек.\n        "
+
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s ішінен 0 таңдалды"
+
+msgid "Administration"
+msgstr "Әкімшілік"
+
+#, python-format
+msgid "%(app)s administration"
+msgstr "%(app)s: әкімшілік"
+
+msgid "Empty"
+msgstr "Бос"
+
+msgid "Not empty"
+msgstr "Бос емес"
+
+#, python-format
+msgid "Please enter the correct %(username)s and password for a staff account. Note that both fields may be case-sensitive."
+msgstr "Қызметкер тіркелгісінің дұрыс деректерін (%(username)s және құпия сөз) енгізіңіз. Екі өрісте де бас әріптер мен кіші әріптер ажыратылуы мүмкін."
+
+msgid "Addition"
+msgstr "Қосу"
+
+msgid "Deletion"
+msgstr "Жою"
+
+#, python-format
+msgid "Added “%(object)s”."
+msgstr "«%(object)s» қосылды."
+
+#, python-format
+msgid "Changed “%(object)s” — %(changes)s"
+msgstr "«%(object)s» өзгертілді — %(changes)s"
+
+#, python-format
+msgid "Deleted “%(object)s.”"
+msgstr "«%(object)s» жойылды."
+
+msgid "LogEntry Object"
+msgstr "Журнал жазбасы"
+
+msgid "Added {name} “{object}”."
+msgstr "{name} «{object}» қосылды."
+
+msgid "Added."
+msgstr "Қосылды."
+
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} «{object}» үшін өзгертілді: {fields}."
+
+msgid "Changed {fields}."
+msgstr "Өзгертілді: {fields}."
+
+msgid "Deleted {name} “{object}”."
+msgstr "{name} «{object}» жойылды."
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Бірнешеуін таңдау үшін «Control» (Mac жүйесінде «Command») пернесін басып тұрыңыз."
+
+msgid "Select this object for an action - {}"
+msgstr "Бұл нысанды әрекет үшін таңдау - {}"
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} «{obj}» сәтті қосылды."
+
+msgid "You may edit it again below."
+msgstr "Төменде оны қайта өңдей аласыз."
+
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} «{obj}» сәтті қосылды. Төменде тағы біреуін қоса аласыз: {name}."
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} «{obj}» сәтті өзгертілді. Төменде оны қайта өңдей аласыз."
+
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} «{obj}» сәтті өзгертілді. Төменде тағы біреуін қоса аласыз: {name}."
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} «{obj}» сәтті өзгертілді."
+
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s «%(obj)s» сәтті жойылды."
+
+#, python-format
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "ID «%(key)s» бар %(name)s жоқ. Мүмкін, ол жойылған болар?"
+
+#, python-format
+msgid "View %s"
+msgstr "%s: қарау"
+
+#, python-format
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "%(class_name)s %(instance)s жою үшін келесі қорғалған байланысты нысандарды жою қажет: %(related_objects)s"
+
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "Кешіріңіз, сұралған бет табылмады."
+
+msgid "There’s been an error. It’s been reported to the site administrators via email and should be fixed shortly. Thanks for your patience."
+msgstr "Қате орын алды. Бұл туралы сайт әкімшілеріне хабарланды, ол жақын арада түзетіледі. Шыдамдылығыңызға рахмет."
+
+msgid "Run"
+msgstr "Орындау"
+
+msgid "Breadcrumbs"
+msgstr "Навигация жолы"
+
+msgid "Model name"
+msgstr "Модель атауы"
+
+msgid "Add link"
+msgstr "Қосу сілтемесі"
+
+msgid "Change or view list link"
+msgstr "Тізімді өзгерту немесе қарау сілтемесі"
+
+msgid "View"
+msgstr "Қарау"
+
+msgid "You don’t have permission to view or edit anything."
+msgstr "Сізде ештеңені қарауға немесе өзгертуге рұқсат жоқ."
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Пайдаланушыны құрғаннан кейін оның басқа баптауларын өзгерте аласыз."
+
+msgid "Error:"
+msgstr "Қате:"
+
+msgid "Set password"
+msgstr "Құпия сөз орнату"
+
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "Бұл әрекет осы пайдаланушы үшін құпия сөзбен кіруді <strong>қосады</strong>."
+
+msgid "Disable password-based authentication"
+msgstr "Құпия сөзбен кіруді өшіру"
+
+msgid "Enable password-based authentication"
+msgstr "Құпия сөзбен кіруді қосу"
+
+msgid "Skip to main content"
+msgstr "Негізгі мазмұнға өту"
+
+msgid "View site"
+msgstr "Сайтты қарау"
+
+msgid "Hide counts"
+msgstr "Сандарды жасыру"
+
+msgid "Show counts"
+msgstr "Сандарды көрсету"
+
+msgid "Clear all filters"
+msgstr "Барлық сүзгілерді тазалау"
+
+msgid "Remove from sorting"
+msgstr "Сұрыптаудан алып тастау"
+
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Сұрыптау басымдығы: %(priority_number)s"
+
+msgid "Toggle sorting"
+msgstr "Сұрыптауды ауыстыру"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Тақырыпты ауыстыру (қазіргі: авто)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Тақырыпты ауыстыру (қазіргі: жарық)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Тақырыпты ауыстыру (қазіргі: қараңғы)"
+
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жою байланысты нысандарды да жояды, бірақ сізде келесі нысан түрлерін жоюға рұқсат жоқ:"
+
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related objects:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жою үшін келесі қорғалған байланысты нысандарды жою қажет:"
+
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items will be deleted:"
+msgstr "«%(escaped_object)s» (%(object_name)s) нысанын жоюға сенімдісіз бе? Келесі байланысты нысандардың бәрі де жойылады:"
+
+msgid "Objects"
+msgstr "Нысандар"
+
+msgid "Yes, I’m sure"
+msgstr "Иә, сенімдімін"
+
+msgid "No, take me back"
+msgstr "Жоқ, артқа қайту"
+
+msgid "Summary"
+msgstr "Қорытынды"
+
+msgid "Recent actions"
+msgstr "Соңғы әрекеттер"
+
+msgid "My actions"
+msgstr "Менің әрекеттерім"
+
+msgid "Added:"
+msgstr "Қосылды:"
+
+msgid "Changed:"
+msgstr "Өзгертілді:"
+
+msgid "Deleted:"
+msgstr "Жойылды:"
+
+#, python-format
+msgid "You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login to a different account?"
+msgstr "Сіз %(username)s ретінде кірдіңіз, бірақ бұл бетке кіруге рұқсатыңыз жоқ. Басқа тіркелгімен кіргіңіз келе ме?"
+
+msgid "Forgotten your login credentials?"
+msgstr "Кіру деректерін ұмыттыңыз ба?"
+
+msgid "Toggle navigation"
+msgstr "Навигацияны ауыстыру"
+
+msgid "Sidebar"
+msgstr "Бүйірлік тақта"
+
+msgid "Start typing to filter…"
+msgstr "Сүзу үшін тере бастаңыз…"
+
+msgid "Filter navigation items"
+msgstr "Навигация элементтерін сүзу"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Бұл нысанның өзгерістер тарихы жоқ. Ол осы әкімші панелі арқылы қосылмаған болуы мүмкін."
+
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "Беттер: %(name)s жазбалары"
+
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "Беттер: %(name)s"
+
+msgid "Popup closing…"
+msgstr "Терезе жабылуда…"
+
+#, python-format
+msgid "Search %(name)s"
+msgstr "Іздеу: %(name)s"
+
+msgid "Save and view"
+msgstr "Сақтау және қарау"
+
+msgid "Close"
+msgstr "Жабу"
+
+#, python-format
+msgid "Change selected %(model)s"
+msgstr "Таңдалғанды өзгерту: %(model)s"
+
+#, python-format
+msgid "Add another %(model)s"
+msgstr "Тағы қосу: %(model)s"
+
+#, python-format
+msgid "Delete selected %(model)s"
+msgstr "Таңдалғанды жою: %(model)s"
+
+#, python-format
+msgid "View selected %(model)s"
+msgstr "Таңдалғанды қарау: %(model)s"
+
+#, python-format
+msgid "Models in the %(name)s application"
+msgstr "%(name)s қолданбасының модельдері"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Бүгін сайтта уақыт өткізгеніңізге рахмет."
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Қауіпсіздік үшін ескі құпия сөзді енгізіңіз, содан кейін дұрыс терілгенін тексеру үшін жаңа құпия сөзді екі рет енгізіңіз."
+
+msgid "Select all objects on this page for an action"
+msgstr "Осы беттегі барлық нысандарды әрекет үшін таңдау"
+
+#, python-format
+msgid "Select %s to view"
+msgstr "Қарау үшін таңдаңыз: %s"
+
+msgid "Currently:"
+msgstr "Қазіргі:"
+
+msgid "Change:"
+msgstr "Өзгерту:"
+
+msgid "Content Types"
+msgstr "Мазмұн түрлері"
+
+#, python-format
+msgid "%(name)s object with primary key %(key)r does not exist."
+msgstr "Негізгі кілті %(key)r болатын %(name)s нысаны жоқ."
+
+msgid "Conflicting form data submitted. Please try again."
+msgstr "Қарама-қайшы деректер жіберілді. Қайталап көріңіз."
+
+msgid "Password-based authentication was disabled."
+msgstr "Құпия сөзбен кіру өшірілді."
+
+#, python-format
+msgid "Set password: %s"
+msgstr "Құпия сөз орнату: %s"
+
+msgid "Authentication and Authorization"
+msgstr "Аутентификация және авторизация"
+
+msgid "Reset password"
+msgstr "Құпия сөзді қалпына келтіру"
+
+msgid "The two password fields didn’t match."
+msgstr "Екі құпия сөз сәйкес келмейді."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Тексеру үшін сол құпия сөзді қайта енгізіңіз."
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Пайдаланушы құпия сөзбен кіре ала ма. Өшірілсе, ол Single Sign-On немесе LDAP сияқты басқа тәсілдермен кіре алуы мүмкін."
+
+msgid "Password-based authentication"
+msgstr "Құпия сөзбен кіру"
+
+msgid "Enabled"
+msgstr "Қосулы"
+
+msgid "Disabled"
+msgstr "Өшірулі"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Құпия сөздер ашық түрде сақталмайды, сондықтан пайдаланушының құпия сөзін көру мүмкін емес."
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Құпия сөз орнату арқылы осы пайдаланушыға құпия сөзбен кіруді қосыңыз."
+
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "Дұрыс деректерді (%(username)s және құпия сөз) енгізіңіз. Екі өрісте де бас әріптер мен кіші әріптер ажыратылуы мүмкін."
+
+msgid "Email"
+msgstr "Эл. пошта"
+
+msgid "email address"
+msgstr "эл. пошта мекенжайы"
+
+msgid "algorithm"
+msgstr "алгоритм"
+
+msgid "iterations"
+msgstr "итерациялар"
+
+msgid "salt"
+msgstr "тұз"
+
+msgid "hash"
+msgstr "хэш"
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Пайдаланушы кіретін топтар. Пайдаланушы өз топтарының барлық рұқсаттарын алады."
+
+msgid "Specific permissions for this user."
+msgstr "Осы пайдаланушыға арналған жеке рұқсаттар."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Құпия сөз мына өріске тым ұқсас: %(verbose_name)s."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Құпия сөз басқа жеке деректеріңізге тым ұқсас болмауы керек."
+
+msgid "This password is too common."
+msgstr "Бұл құпия сөз тым кең таралған."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Құпия сөз кең таралған болмауы керек."
+
+msgid "This password is entirely numeric."
+msgstr "Бұл құпия сөз тек сандардан тұрады."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Құпия сөз тек сандардан тұрмауы керек."
+
+msgid "No password set."
+msgstr "Құпия сөз орнатылмаған."
+
+msgid "Invalid password format or unknown hashing algorithm."
+msgstr "Құпия сөз форматы қате немесе хэштеу алгоритмі белгісіз."
+
+msgid "Password change successful"
+msgstr "Құпия сөз сәтті өзгертілді"
+
+msgid "That page number is not an integer"
+msgstr "Бет нөмірі бүтін сан емес"
+
+msgid "That page number is less than 1"
+msgstr "Бет нөмірі 1-ден кем"
+
+msgid "That page contains no results"
+msgstr "Бұл бетте нәтиже жоқ"
+
+msgid "Enter a valid integer."
+msgstr "Дұрыс бүтін сан енгізіңіз."
+
+msgid "Null characters are not allowed."
+msgstr "Нөлдік таңбаларға рұқсат жоқ."
+
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "Мұндай %(field_labels)s бар %(model_name)s бұрыннан бар."
+
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr "«%(name)s» шектеуі бұзылды."
+
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr "%(value)r мәні дұрыс таңдау емес."
+
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr "«%(value)s» мәні True немесе False болуы керек."
+
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr "«%(value)s» мәні ондық сан болуы керек."
+
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr "«%(value)s» мәні бүтін сан болуы керек."
+
+msgid "Enter a complete value."
+msgstr "Толық мән енгізіңіз."
+
+msgid "Enter a valid JSON."
+msgstr "Дұрыс JSON енгізіңіз."
+
+msgid "Enter a valid duration."
+msgstr "Дұрыс ұзақтық енгізіңіз."
+
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr "(Жасырын өріс %(name)s) %(error)s"
+
+#, python-format
+msgid "ManagementForm data is missing or has been tampered with. Missing fields: %(field_names)s. You may need to file a bug report if the issue persists."
+msgstr "Форма деректері жоқ немесе бүлінген. Жетіспейтін өрістер: %(field_names)s. Мәселе қайталанса, қате туралы хабарлаңыз."
+
+msgid "The inline value did not match the parent instance."
+msgstr "Ішкі мән негізгі нысанға сәйкес келмеді."
+
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr "«%(pk)s» дұрыс мән емес."
+
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr "%(field)s %(value)r болатын %(model)s дұрыс таңдау емес."
+
+msgid "Forbidden"
+msgstr "Тыйым салынған"
+
+msgid "CSRF verification failed. Request aborted."
+msgstr "CSRF тексеруі сәтсіз аяқталды. Сұрау тоқтатылды."
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Төмендегі қатені түзетіңіз."
+msgstr[1] "Төмендегі қателерді түзетіңіз."
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "жазба"
+msgstr[1] "жазба"
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Құпия сөз тым қысқа. Ол кемінде %d таңбадан тұруы керек."
+msgstr[1] "Құпия сөз тым қысқа. Ол кемінде %d таңбадан тұруы керек."
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Құпия сөз кемінде %(min_length)d таңбадан тұруы керек."
+msgstr[1] "Құпия сөз кемінде %(min_length)d таңбадан тұруы керек."
+
+#, python-format
+msgid "Ensure this value has at least %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at least %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "Мән кемінде %(limit_value)d таңбадан тұруы керек (қазір %(show_value)d)."
+msgstr[1] "Мән кемінде %(limit_value)d таңбадан тұруы керек (қазір %(show_value)d)."
+
+#, python-format
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "Мән ең көбі %(limit_value)d таңбадан тұруы керек (қазір %(show_value)d)."
+msgstr[1] "Мән ең көбі %(limit_value)d таңбадан тұруы керек (қазір %(show_value)d)."
+
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] "Барлығы %(max)s цифрдан аспауы керек."
+msgstr[1] "Барлығы %(max)s цифрдан аспауы керек."
+
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] "Үтірден кейін %(max)s цифрдан аспауы керек."
+msgstr[1] "Үтірден кейін %(max)s цифрдан аспауы керек."
+
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural "Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] "Үтірге дейін %(max)s цифрдан аспауы керек."
+msgstr[1] "Үтірге дейін %(max)s цифрдан аспауы керек."
+
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] "Ең көбі %(num)d форма жіберіңіз."
+msgstr[1] "Ең көбі %(num)d форма жіберіңіз."
+
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] "Кемінде %(num)d форма жіберіңіз."
+msgstr[1] "Кемінде %(num)d форма жіберіңіз."
+
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d жыл"
+msgstr[1] "%(num)d жыл"
+
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d ай"
+msgstr[1] "%(num)d ай"
+
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d апта"
+msgstr[1] "%(num)d апта"
+
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d күн"
+msgstr[1] "%(num)d күн"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d сағат"
+msgstr[1] "%(num)d сағат"
+
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d минут"
+msgstr[1] "%(num)d минут"

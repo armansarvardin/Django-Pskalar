@@ -17,7 +17,7 @@ class DRFResponseMixin:
         many: bool = False,
         paginator: Optional[BasePagination] = None,
         status_code: int = HTTP_200_OK,
-    ) -> DRFRequest:
+    ) -> DRFResponse:
 
         if many and paginator is not None:
             page: list[Any] = paginator.paginate_queryset(data, request, view=self)
