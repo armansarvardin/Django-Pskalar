@@ -22,6 +22,10 @@ app.conf.beat_schedule = {
         "task": "finance.generate_yesterday_report",
         "schedule": crontab(hour=0, minute=10),  # Every day at 00:10, UTC
     },
+    "purge-unverified-users": {
+        "task": "auths.purge_unverified_users",
+        "schedule": crontab(minute=0),  # Every hour, UTC
+    },
     "store-daily-report": {
         "task": "store.send_daily_report",
         "schedule": crontab(hour=4, minute=0),  # 04:00 UTC = 09:00 in Astana
