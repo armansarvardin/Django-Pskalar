@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1250" viewBox="0 0 2180 1250" font-family="Inter,'Helvetica Neue',Arial,sans-serif"><rect width="2180" height="1250" fill="#f8fafc"/>
+<text x="60" y="66" font-size="34" font-weight="700" fill="#0f172a">PSkalar: ER diagram</text>
+<rect x="1325" y="48" width="18" height="18" rx="4" fill="#4338ca"/><text x="1351" y="63" font-size="17" fill="#0f172a">auths</text>
+<rect x="1490" y="48" width="18" height="18" rx="4" fill="#0f766e"/><text x="1516" y="63" font-size="17" fill="#0f172a">rental</text>
+<rect x="1655" y="48" width="18" height="18" rx="4" fill="#b45309"/><text x="1681" y="63" font-size="17" fill="#0f172a">store</text>
+<rect x="1820" y="48" width="18" height="18" rx="4" fill="#15803d"/><text x="1846" y="63" font-size="17" fill="#0f172a">finance</text>
+<rect x="1985" y="48" width="18" height="18" rx="4" fill="#be123c"/><text x="2011" y="63" font-size="17" fill="#0f172a">maintenance</text>
+<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" points="210,364 210,440"/>
+<line x1="210" y1="377" x2="203" y2="364" stroke="#b45309" stroke-width="2"/>
+<line x1="210" y1="377" x2="217" y2="364" stroke="#b45309" stroke-width="2"/>
+<circle cx="210" cy="382" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<line x1="217" y1="432" x2="203" y2="432" stroke="#b45309" stroke-width="2"/>
+<line x1="217" y1="427" x2="203" y2="427" stroke="#b45309" stroke-width="2"/>
+<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" points="440,204.0 360,204.0"/>
+<line x1="427" y1="204.0" x2="440" y2="197.0" stroke="#b45309" stroke-width="2"/>
+<line x1="427" y1="204.0" x2="440" y2="211.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="422" cy="204.0" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<line x1="368" y1="211.0" x2="368" y2="197.0" stroke="#b45309" stroke-width="2"/>
+<line x1="373" y1="211.0" x2="373" y2="197.0" stroke="#b45309" stroke-width="2"/>
+<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" points="590,292 590,390"/>
+<line x1="590" y1="305" x2="583" y2="292" stroke="#b45309" stroke-width="2"/>
+<line x1="590" y1="305" x2="597" y2="292" stroke="#b45309" stroke-width="2"/>
+<circle cx="590" cy="310" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<line x1="597" y1="382" x2="583" y2="382" stroke="#b45309" stroke-width="2"/>
+<line x1="597" y1="377" x2="583" y2="377" stroke="#b45309" stroke-width="2"/>
+<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" points="740,464.0 920,464.0"/>
+<line x1="753" y1="464.0" x2="740" y2="471.0" stroke="#b45309" stroke-width="2"/>
+<line x1="753" y1="464.0" x2="740" y2="457.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="758" cy="464.0" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<line x1="912" y1="457.0" x2="912" y2="471.0" stroke="#b45309" stroke-width="2"/>
+<line x1="907" y1="457.0" x2="907" y2="471.0" stroke="#b45309" stroke-width="2"/>
+<polyline fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" points="740,488.0 920,488.0"/>
+<line x1="753" y1="488.0" x2="740" y2="495.0" stroke="#b45309" stroke-width="2"/>
+<line x1="753" y1="488.0" x2="740" y2="481.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="758" cy="488.0" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<line x1="912" y1="481.0" x2="912" y2="495.0" stroke="#b45309" stroke-width="2"/>
+<circle cx="904" cy="488.0" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<polyline fill="none" stroke="#be123c" stroke-width="2" stroke-linejoin="round" points="1200,244 1200,330"/>
+<line x1="1193" y1="252" x2="1207" y2="252" stroke="#be123c" stroke-width="2"/>
+<circle cx="1200" cy="260" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<line x1="1207" y1="322" x2="1193" y2="322" stroke="#be123c" stroke-width="2"/>
+<line x1="1207" y1="317" x2="1193" y2="317" stroke="#be123c" stroke-width="2"/>
+<polyline fill="none" stroke="#4338ca" stroke-width="2" stroke-linejoin="round" points="940,330 940,220"/>
+<line x1="940" y1="317" x2="947" y2="330" stroke="#4338ca" stroke-width="2"/>
+<line x1="940" y1="317" x2="933" y2="330" stroke="#4338ca" stroke-width="2"/>
+<circle cx="940" cy="312" r="4.5" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+<line x1="940" y1="233" x2="933" y2="220" stroke="#4338ca" stroke-width="2"/>
+<line x1="940" y1="233" x2="947" y2="220" stroke="#4338ca" stroke-width="2"/>
+<circle cx="940" cy="238" r="4.5" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+<polyline fill="none" stroke="#4338ca" stroke-width="2" stroke-linejoin="round" points="1050,330 1050,220"/>
+<line x1="1050" y1="317" x2="1057" y2="330" stroke="#4338ca" stroke-width="2"/>
+<line x1="1050" y1="317" x2="1043" y2="330" stroke="#4338ca" stroke-width="2"/>
+<circle cx="1050" cy="312" r="4.5" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+<line x1="1050" y1="233" x2="1043" y2="220" stroke="#4338ca" stroke-width="2"/>
+<line x1="1050" y1="233" x2="1057" y2="220" stroke="#4338ca" stroke-width="2"/>
+<circle cx="1050" cy="238" r="4.5" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="1600,364 1600,420"/>
+<line x1="1600" y1="377" x2="1593" y2="364" stroke="#0f766e" stroke-width="2"/>
+<line x1="1600" y1="377" x2="1607" y2="364" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1600" cy="382" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<line x1="1607" y1="412" x2="1593" y2="412" stroke="#0f766e" stroke-width="2"/>
+<line x1="1607" y1="407" x2="1593" y2="407" stroke="#0f766e" stroke-width="2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="1750,228.0 1830,228.0"/>
+<line x1="1763" y1="228.0" x2="1750" y2="235.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1763" y1="228.0" x2="1750" y2="221.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1768" cy="228.0" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<line x1="1822" y1="221.0" x2="1822" y2="235.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1814" cy="228.0" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="1750,252.0 1790,252.0 1790,440 1830,440"/>
+<line x1="1763" y1="252.0" x2="1750" y2="259.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1763" y1="252.0" x2="1750" y2="245.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1768" cy="252.0" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<line x1="1822" y1="433" x2="1822" y2="447" stroke="#0f766e" stroke-width="2"/>
+<line x1="1817" y1="433" x2="1817" y2="447" stroke="#0f766e" stroke-width="2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="1980,316 1980,380"/>
+<line x1="1980" y1="329" x2="1973" y2="316" stroke="#0f766e" stroke-width="2"/>
+<line x1="1980" y1="329" x2="1987" y2="316" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1980" cy="334" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<line x1="1987" y1="372" x2="1973" y2="372" stroke="#0f766e" stroke-width="2"/>
+<line x1="1987" y1="367" x2="1973" y2="367" stroke="#0f766e" stroke-width="2"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="1450,494.0 1260,494.0"/>
+<line x1="1437" y1="494.0" x2="1450" y2="487.0" stroke="#0f766e" stroke-width="2"/>
+<line x1="1437" y1="494.0" x2="1450" y2="501.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1432" cy="494.0" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<line x1="1268" y1="501.0" x2="1268" y2="487.0" stroke="#0f766e" stroke-width="2"/>
+<circle cx="1276" cy="494.0" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<polyline fill="none" stroke="#be123c" stroke-width="2" stroke-linejoin="round" points="1980,680 1980,614"/>
+<line x1="1980" y1="667" x2="1987" y2="680" stroke="#be123c" stroke-width="2"/>
+<line x1="1980" y1="667" x2="1973" y2="680" stroke="#be123c" stroke-width="2"/>
+<circle cx="1980" cy="662" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<line x1="1973" y1="622" x2="1987" y2="622" stroke="#be123c" stroke-width="2"/>
+<line x1="1973" y1="627" x2="1987" y2="627" stroke="#be123c" stroke-width="2"/>
+<polyline fill="none" stroke="#be123c" stroke-width="2" stroke-linejoin="round" points="1830,778.0 1798,778.0 1798,752 1340,752 1340,570 1260,570"/>
+<line x1="1817" y1="778.0" x2="1830" y2="771.0" stroke="#be123c" stroke-width="2"/>
+<line x1="1817" y1="778.0" x2="1830" y2="785.0" stroke="#be123c" stroke-width="2"/>
+<circle cx="1812" cy="778.0" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<line x1="1268" y1="577" x2="1268" y2="563" stroke="#be123c" stroke-width="2"/>
+<circle cx="1276" cy="570" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<polyline fill="none" stroke="#be123c" stroke-width="2" stroke-linejoin="round" points="1830,802.0 1782,802.0 1782,772 1320,772 1320,600 1260,600"/>
+<line x1="1817" y1="802.0" x2="1830" y2="795.0" stroke="#be123c" stroke-width="2"/>
+<line x1="1817" y1="802.0" x2="1830" y2="809.0" stroke="#be123c" stroke-width="2"/>
+<circle cx="1812" cy="802.0" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<line x1="1268" y1="607" x2="1268" y2="593" stroke="#be123c" stroke-width="2"/>
+<circle cx="1276" cy="600" r="4.5" fill="#fff" stroke="#be123c" stroke-width="2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" points="1600,800 1600,726"/>
+<line x1="1600" y1="787" x2="1607" y2="800" stroke="#15803d" stroke-width="2"/>
+<line x1="1600" y1="787" x2="1593" y2="800" stroke="#15803d" stroke-width="2"/>
+<circle cx="1600" cy="782" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<line x1="1593" y1="734" x2="1607" y2="734" stroke="#15803d" stroke-width="2"/>
+<line x1="1593" y1="739" x2="1607" y2="739" stroke="#15803d" stroke-width="2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" points="1450,898.0 1240,898.0"/>
+<line x1="1437" y1="898.0" x2="1450" y2="891.0" stroke="#15803d" stroke-width="2"/>
+<line x1="1437" y1="898.0" x2="1450" y2="905.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="1432" cy="898.0" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<line x1="1248" y1="905.0" x2="1248" y2="891.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="1256" cy="898.0" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" points="1750,922.0 1790,922.0 1790,1112 1830,1112"/>
+<line x1="1763" y1="922.0" x2="1750" y2="929.0" stroke="#15803d" stroke-width="2"/>
+<line x1="1763" y1="922.0" x2="1750" y2="915.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="1768" cy="922.0" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<line x1="1822" y1="1105" x2="1822" y2="1119" stroke="#15803d" stroke-width="2"/>
+<line x1="1817" y1="1105" x2="1817" y2="1119" stroke="#15803d" stroke-width="2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" points="1090,800 1090,660"/>
+<line x1="1090" y1="787" x2="1097" y2="800" stroke="#15803d" stroke-width="2"/>
+<line x1="1090" y1="787" x2="1083" y2="800" stroke="#15803d" stroke-width="2"/>
+<circle cx="1090" cy="782" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<line x1="1083" y1="668" x2="1097" y2="668" stroke="#15803d" stroke-width="2"/>
+<line x1="1083" y1="673" x2="1097" y2="673" stroke="#15803d" stroke-width="2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" points="740,874.0 940,874.0"/>
+<line x1="753" y1="874.0" x2="740" y2="881.0" stroke="#15803d" stroke-width="2"/>
+<line x1="753" y1="874.0" x2="740" y2="867.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="758" cy="874.0" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<line x1="932" y1="867.0" x2="932" y2="881.0" stroke="#15803d" stroke-width="2"/>
+<circle cx="924" cy="874.0" r="4.5" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<rect x="60" y="130" width="300" height="234" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/><path d="M60 166V138a8 8 0 0 1 8-8H352a8 8 0 0 1 8 8V166Z" fill="#b45309"/>
+<text x="72" y="154" font-size="17" font-weight="700" fill="#fff">Product</text>
+<text x="348" y="154" font-size="13" text-anchor="end" fill="#fff" opacity=".9">store</text>
+<text x="70" y="185" font-size="11" font-weight="700" fill="#b45309">PK</text>
+<text x="94" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="350" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="70" y="209" font-size="11" font-weight="700" fill="#b45309">FK</text>
+<text x="94" y="209" font-size="14" fill="#0f172a" font-weight="600">category</text>
+<text x="350" y="209" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="94" y="233" font-size="14" fill="#0f172a" font-weight="400">name (en, ru, kk)</text>
+<text x="350" y="233" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="94" y="257" font-size="14" fill="#0f172a" font-weight="400">description (en, ru, kk)</text>
+<text x="350" y="257" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<text x="70" y="281" font-size="11" font-weight="700" fill="#b45309">UQ</text>
+<text x="94" y="281" font-size="14" fill="#0f172a" font-weight="400">sku</text>
+<text x="350" y="281" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="94" y="305" font-size="14" fill="#0f172a" font-weight="400">price</text>
+<text x="350" y="305" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="329" font-size="14" fill="#0f172a" font-weight="400">stock</text>
+<text x="350" y="329" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="94" y="353" font-size="14" fill="#0f172a" font-weight="400">is_active</text>
+<text x="350" y="353" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<rect x="60" y="440" width="300" height="90" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/><path d="M60 476V448a8 8 0 0 1 8-8H352a8 8 0 0 1 8 8V476Z" fill="#b45309"/>
+<text x="72" y="464" font-size="17" font-weight="700" fill="#fff">Category</text>
+<text x="348" y="464" font-size="13" text-anchor="end" fill="#fff" opacity=".9">store</text>
+<text x="70" y="495" font-size="11" font-weight="700" fill="#b45309">PK</text>
+<text x="94" y="495" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="350" y="495" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="70" y="519" font-size="11" font-weight="700" fill="#b45309">UQ</text>
+<text x="94" y="519" font-size="14" fill="#0f172a" font-weight="400">name (en, ru, kk)</text>
+<text x="350" y="519" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<rect x="440" y="130" width="300" height="162" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/><path d="M440 166V138a8 8 0 0 1 8-8H732a8 8 0 0 1 8 8V166Z" fill="#b45309"/>
+<text x="452" y="154" font-size="17" font-weight="700" fill="#fff">SaleItem</text>
+<text x="728" y="154" font-size="13" text-anchor="end" fill="#fff" opacity=".9">store</text>
+<text x="450" y="185" font-size="11" font-weight="700" fill="#b45309">PK</text>
+<text x="474" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="730" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="450" y="209" font-size="11" font-weight="700" fill="#b45309">FK</text>
+<text x="474" y="209" font-size="14" fill="#0f172a" font-weight="600">product</text>
+<text x="730" y="209" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="450" y="233" font-size="11" font-weight="700" fill="#b45309">FK</text>
+<text x="474" y="233" font-size="14" fill="#0f172a" font-weight="600">sale</text>
+<text x="730" y="233" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="474" y="257" font-size="14" fill="#0f172a" font-weight="400">quantity</text>
+<text x="730" y="257" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="474" y="281" font-size="14" fill="#0f172a" font-weight="400">unit_price</text>
+<text x="730" y="281" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<rect x="440" y="390" width="300" height="162" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/><path d="M440 426V398a8 8 0 0 1 8-8H732a8 8 0 0 1 8 8V426Z" fill="#b45309"/>
+<text x="452" y="414" font-size="17" font-weight="700" fill="#fff">Sale</text>
+<text x="728" y="414" font-size="13" text-anchor="end" fill="#fff" opacity=".9">store</text>
+<text x="450" y="445" font-size="11" font-weight="700" fill="#b45309">PK</text>
+<text x="474" y="445" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="730" y="445" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="450" y="469" font-size="11" font-weight="700" fill="#b45309">FK</text>
+<text x="474" y="469" font-size="14" fill="#0f172a" font-weight="600">cashier</text>
+<text x="730" y="469" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="450" y="493" font-size="11" font-weight="700" fill="#b45309">FK</text>
+<text x="474" y="493" font-size="14" fill="#0f172a" font-weight="600">customer</text>
+<text x="730" y="493" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="474" y="517" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="730" y="517" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="474" y="541" font-size="14" fill="#0f172a" font-weight="400">note</text>
+<text x="730" y="541" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1140" y="130" width="240" height="114" rx="8" fill="#fff" stroke="#be123c" stroke-width="2"/><path d="M1140 166V138a8 8 0 0 1 8-8H1372a8 8 0 0 1 8 8V166Z" fill="#be123c"/>
+<text x="1152" y="154" font-size="17" font-weight="700" fill="#fff">MaintenanceProfile</text>
+<text x="1368" y="154" font-size="13" text-anchor="end" fill="#fff" opacity=".9"></text>
+<text x="1150" y="185" font-size="11" font-weight="700" fill="#be123c">PK</text>
+<text x="1174" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1370" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1150" y="209" font-size="11" font-weight="700" fill="#be123c">FK</text>
+<text x="1174" y="209" font-size="14" fill="#0f172a" font-weight="600">user</text>
+<text x="1370" y="209" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1174" y="233" font-size="14" fill="#0f172a" font-weight="400">preferred_language</text>
+<text x="1370" y="233" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<rect x="920" y="330" width="340" height="330" rx="8" fill="#fff" stroke="#4338ca" stroke-width="2"/><path d="M920 366V338a8 8 0 0 1 8-8H1252a8 8 0 0 1 8 8V366Z" fill="#4338ca"/>
+<text x="932" y="354" font-size="17" font-weight="700" fill="#fff">ClubUser</text>
+<text x="1248" y="354" font-size="13" text-anchor="end" fill="#fff" opacity=".9">auths</text>
+<text x="930" y="385" font-size="11" font-weight="700" fill="#4338ca">PK</text>
+<text x="954" y="385" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1250" y="385" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="930" y="409" font-size="11" font-weight="700" fill="#4338ca">UQ</text>
+<text x="954" y="409" font-size="14" fill="#0f172a" font-weight="400">email</text>
+<text x="1250" y="409" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="433" font-size="14" fill="#0f172a" font-weight="400">password</text>
+<text x="1250" y="433" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="457" font-size="14" fill="#0f172a" font-weight="400">first_name, last_name</text>
+<text x="1250" y="457" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="481" font-size="14" fill="#0f172a" font-weight="400">phone_number</text>
+<text x="1250" y="481" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="505" font-size="14" fill="#0f172a" font-weight="400">address</text>
+<text x="1250" y="505" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="529" font-size="14" fill="#0f172a" font-weight="400">role</text>
+<text x="1250" y="529" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="553" font-size="14" fill="#0f172a" font-weight="400">preferred_language</text>
+<text x="1250" y="553" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="954" y="577" font-size="14" fill="#0f172a" font-weight="400">is_email_verified</text>
+<text x="1250" y="577" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<text x="954" y="601" font-size="14" fill="#0f172a" font-weight="400">is_active, is_staff, is_superuser</text>
+<text x="1250" y="601" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<text x="954" y="625" font-size="14" fill="#0f172a" font-weight="400">last_login</text>
+<text x="1250" y="625" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<text x="954" y="649" font-size="14" fill="#0f172a" font-weight="400">date_joined</text>
+<text x="1250" y="649" font-size="12.5" text-anchor="end" fill="#64748b">datetime</text>
+<rect x="1450" y="130" width="300" height="234" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M1450 166V138a8 8 0 0 1 8-8H1742a8 8 0 0 1 8 8V166Z" fill="#0f766e"/>
+<text x="1462" y="154" font-size="17" font-weight="700" fill="#fff">RentalItem</text>
+<text x="1738" y="154" font-size="13" text-anchor="end" fill="#fff" opacity=".9">rental</text>
+<text x="1460" y="185" font-size="11" font-weight="700" fill="#0f766e">PK</text>
+<text x="1484" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1740" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1460" y="209" font-size="11" font-weight="700" fill="#0f766e">FK</text>
+<text x="1484" y="209" font-size="14" fill="#0f172a" font-weight="600">rental</text>
+<text x="1740" y="209" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1460" y="233" font-size="11" font-weight="700" fill="#0f766e">FK</text>
+<text x="1484" y="233" font-size="14" fill="#0f172a" font-weight="600">pricing</text>
+<text x="1740" y="233" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="1460" y="257" font-size="11" font-weight="700" fill="#0f766e">FK</text>
+<text x="1484" y="257" font-size="14" fill="#0f172a" font-weight="600">console</text>
+<text x="1740" y="257" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1484" y="281" font-size="14" fill="#0f172a" font-weight="400">unit_minutes</text>
+<text x="1740" y="281" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1484" y="305" font-size="14" fill="#0f172a" font-weight="400">unit_price</text>
+<text x="1740" y="305" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1484" y="329" font-size="14" fill="#0f172a" font-weight="400">condition_notes (en, ru, kk)</text>
+<text x="1740" y="329" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1484" y="353" font-size="14" fill="#0f172a" font-weight="400">returned_at</text>
+<text x="1740" y="353" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<rect x="1450" y="420" width="300" height="306" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M1450 456V428a8 8 0 0 1 8-8H1742a8 8 0 0 1 8 8V456Z" fill="#0f766e"/>
+<text x="1462" y="444" font-size="17" font-weight="700" fill="#fff">Rental</text>
+<text x="1738" y="444" font-size="13" text-anchor="end" fill="#fff" opacity=".9">rental</text>
+<text x="1460" y="475" font-size="11" font-weight="700" fill="#0f766e">PK</text>
+<text x="1484" y="475" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1740" y="475" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1460" y="499" font-size="11" font-weight="700" fill="#0f766e">FK</text>
+<text x="1484" y="499" font-size="14" fill="#0f172a" font-weight="600">customer</text>
+<text x="1740" y="499" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="1484" y="523" font-size="14" fill="#0f172a" font-weight="400">customer_name</text>
+<text x="1740" y="523" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1484" y="547" font-size="14" fill="#0f172a" font-weight="400">customer_phone</text>
+<text x="1740" y="547" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1484" y="571" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="1740" y="571" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1484" y="595" font-size="14" fill="#0f172a" font-weight="400">start_at</text>
+<text x="1740" y="595" font-size="12.5" text-anchor="end" fill="#64748b">datetime</text>
+<text x="1484" y="619" font-size="14" fill="#0f172a" font-weight="400">end_at</text>
+<text x="1740" y="619" font-size="12.5" text-anchor="end" fill="#64748b">datetime</text>
+<text x="1484" y="643" font-size="14" fill="#0f172a" font-weight="400">returned_at</text>
+<text x="1740" y="643" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<text x="1484" y="667" font-size="14" fill="#0f172a" font-weight="400">delivery_address</text>
+<text x="1740" y="667" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1484" y="691" font-size="14" fill="#0f172a" font-weight="400">deposit_amount</text>
+<text x="1740" y="691" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1484" y="715" font-size="14" fill="#0f172a" font-weight="400">notes (en, ru, kk)</text>
+<text x="1740" y="715" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1830" y="130" width="300" height="186" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M1830 166V138a8 8 0 0 1 8-8H2122a8 8 0 0 1 8 8V166Z" fill="#0f766e"/>
+<text x="1842" y="154" font-size="17" font-weight="700" fill="#fff">ConsolePrice</text>
+<text x="2118" y="154" font-size="13" text-anchor="end" fill="#fff" opacity=".9">rental</text>
+<text x="1840" y="185" font-size="11" font-weight="700" fill="#0f766e">PK</text>
+<text x="1864" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="2120" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1840" y="209" font-size="11" font-weight="700" fill="#0f766e">FK</text>
+<text x="1864" y="209" font-size="14" fill="#0f172a" font-weight="600">console</text>
+<text x="2120" y="209" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1864" y="233" font-size="14" fill="#0f172a" font-weight="400">name (en, ru, kk)</text>
+<text x="2120" y="233" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="257" font-size="14" fill="#0f172a" font-weight="400">duration_minutes</text>
+<text x="2120" y="257" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1864" y="281" font-size="14" fill="#0f172a" font-weight="400">price</text>
+<text x="2120" y="281" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1864" y="305" font-size="14" fill="#0f172a" font-weight="400">is_active</text>
+<text x="2120" y="305" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<rect x="1830" y="380" width="300" height="234" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M1830 416V388a8 8 0 0 1 8-8H2122a8 8 0 0 1 8 8V416Z" fill="#0f766e"/>
+<text x="1842" y="404" font-size="17" font-weight="700" fill="#fff">Console</text>
+<text x="2118" y="404" font-size="13" text-anchor="end" fill="#fff" opacity=".9">rental</text>
+<text x="1840" y="435" font-size="11" font-weight="700" fill="#0f766e">PK</text>
+<text x="1864" y="435" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="2120" y="435" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1864" y="459" font-size="14" fill="#0f172a" font-weight="400">name (en, ru, kk)</text>
+<text x="2120" y="459" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="483" font-size="14" fill="#0f172a" font-weight="400">platform</text>
+<text x="2120" y="483" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1840" y="507" font-size="11" font-weight="700" fill="#0f766e">UQ</text>
+<text x="1864" y="507" font-size="14" fill="#0f172a" font-weight="400">serial_number</text>
+<text x="2120" y="507" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="531" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="2120" y="531" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="555" font-size="14" fill="#0f172a" font-weight="400">deposit</text>
+<text x="2120" y="555" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1864" y="579" font-size="14" fill="#0f172a" font-weight="400">gamepads_included</text>
+<text x="2120" y="579" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1864" y="603" font-size="14" fill="#0f172a" font-weight="400">notes (en, ru, kk)</text>
+<text x="2120" y="603" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1830" y="680" width="300" height="306" rx="8" fill="#fff" stroke="#be123c" stroke-width="2"/><path d="M1830 716V688a8 8 0 0 1 8-8H2122a8 8 0 0 1 8 8V716Z" fill="#be123c"/>
+<text x="1842" y="704" font-size="17" font-weight="700" fill="#fff">MaintenanceTicket</text>
+<text x="2118" y="704" font-size="13" text-anchor="end" fill="#fff" opacity=".9">maintenance</text>
+<text x="1840" y="735" font-size="11" font-weight="700" fill="#be123c">PK</text>
+<text x="1864" y="735" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="2120" y="735" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1840" y="759" font-size="11" font-weight="700" fill="#be123c">FK</text>
+<text x="1864" y="759" font-size="14" fill="#0f172a" font-weight="600">console</text>
+<text x="2120" y="759" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1840" y="783" font-size="11" font-weight="700" fill="#be123c">FK</text>
+<text x="1864" y="783" font-size="14" fill="#0f172a" font-weight="600">reported_by</text>
+<text x="2120" y="783" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="1840" y="807" font-size="11" font-weight="700" fill="#be123c">FK</text>
+<text x="1864" y="807" font-size="14" fill="#0f172a" font-weight="600">assigned_to</text>
+<text x="2120" y="807" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="1864" y="831" font-size="14" fill="#0f172a" font-weight="400">title</text>
+<text x="2120" y="831" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="855" font-size="14" fill="#0f172a" font-weight="400">description</text>
+<text x="2120" y="855" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1864" y="879" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="2120" y="879" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="903" font-size="14" fill="#0f172a" font-weight="400">priority</text>
+<text x="2120" y="903" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="927" font-size="14" fill="#0f172a" font-weight="400">resolution_notes</text>
+<text x="2120" y="927" font-size="12.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1864" y="951" font-size="14" fill="#0f172a" font-weight="400">translations</text>
+<text x="2120" y="951" font-size="12.5" text-anchor="end" fill="#64748b">json</text>
+<text x="1864" y="975" font-size="14" fill="#0f172a" font-weight="400">last_reminder_sent_at</text>
+<text x="2120" y="975" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<rect x="1830" y="1040" width="300" height="186" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/><path d="M1830 1076V1048a8 8 0 0 1 8-8H2122a8 8 0 0 1 8 8V1076Z" fill="#15803d"/>
+<text x="1842" y="1064" font-size="17" font-weight="700" fill="#fff">PaymentMethod</text>
+<text x="2118" y="1064" font-size="13" text-anchor="end" fill="#fff" opacity=".9">finance</text>
+<text x="1840" y="1095" font-size="11" font-weight="700" fill="#15803d">PK</text>
+<text x="1864" y="1095" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="2120" y="1095" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1840" y="1119" font-size="11" font-weight="700" fill="#15803d">UQ</text>
+<text x="1864" y="1119" font-size="14" fill="#0f172a" font-weight="400">code</text>
+<text x="2120" y="1119" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="1143" font-size="14" fill="#0f172a" font-weight="400">name</text>
+<text x="2120" y="1143" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1864" y="1167" font-size="14" fill="#0f172a" font-weight="400">commission_percent</text>
+<text x="2120" y="1167" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1864" y="1191" font-size="14" fill="#0f172a" font-weight="400">requires_reference</text>
+<text x="2120" y="1191" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<text x="1864" y="1215" font-size="14" fill="#0f172a" font-weight="400">is_active</text>
+<text x="2120" y="1215" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<rect x="1450" y="800" width="300" height="258" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/><path d="M1450 836V808a8 8 0 0 1 8-8H1742a8 8 0 0 1 8 8V836Z" fill="#15803d"/>
+<text x="1462" y="824" font-size="17" font-weight="700" fill="#fff">Payment</text>
+<text x="1738" y="824" font-size="13" text-anchor="end" fill="#fff" opacity=".9">finance</text>
+<text x="1460" y="855" font-size="11" font-weight="700" fill="#15803d">PK</text>
+<text x="1484" y="855" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1740" y="855" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1460" y="879" font-size="11" font-weight="700" fill="#15803d">FK</text>
+<text x="1484" y="879" font-size="14" fill="#0f172a" font-weight="600">rental</text>
+<text x="1740" y="879" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1460" y="903" font-size="11" font-weight="700" fill="#15803d">FK</text>
+<text x="1484" y="903" font-size="14" fill="#0f172a" font-weight="600">shift</text>
+<text x="1740" y="903" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="1460" y="927" font-size="11" font-weight="700" fill="#15803d">FK</text>
+<text x="1484" y="927" font-size="14" fill="#0f172a" font-weight="600">method</text>
+<text x="1740" y="927" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1484" y="951" font-size="14" fill="#0f172a" font-weight="400">amount</text>
+<text x="1740" y="951" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1484" y="975" font-size="14" fill="#0f172a" font-weight="400">commission_amount</text>
+<text x="1740" y="975" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1484" y="999" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="1740" y="999" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1484" y="1023" font-size="14" fill="#0f172a" font-weight="400">external_ref</text>
+<text x="1740" y="1023" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="1484" y="1047" font-size="14" fill="#0f172a" font-weight="400">paid_at</text>
+<text x="1740" y="1047" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<rect x="940" y="800" width="300" height="210" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/><path d="M940 836V808a8 8 0 0 1 8-8H1232a8 8 0 0 1 8 8V836Z" fill="#15803d"/>
+<text x="952" y="824" font-size="17" font-weight="700" fill="#fff">Shift</text>
+<text x="1228" y="824" font-size="13" text-anchor="end" fill="#fff" opacity=".9">finance</text>
+<text x="950" y="855" font-size="11" font-weight="700" fill="#15803d">PK</text>
+<text x="974" y="855" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1230" y="855" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="950" y="879" font-size="11" font-weight="700" fill="#15803d">FK</text>
+<text x="974" y="879" font-size="14" fill="#0f172a" font-weight="600">cashier</text>
+<text x="1230" y="879" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="974" y="903" font-size="14" fill="#0f172a" font-weight="400">opened_at</text>
+<text x="1230" y="903" font-size="12.5" text-anchor="end" fill="#64748b">datetime</text>
+<text x="974" y="927" font-size="14" fill="#0f172a" font-weight="400">closed_at</text>
+<text x="1230" y="927" font-size="12.5" text-anchor="end" fill="#64748b">datetime?</text>
+<text x="974" y="951" font-size="14" fill="#0f172a" font-weight="400">opening_cash</text>
+<text x="1230" y="951" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="974" y="975" font-size="14" fill="#0f172a" font-weight="400">closing</text>
+<text x="1230" y="975" font-size="12.5" text-anchor="end" fill="#64748b">decimal?</text>
+<text x="974" y="999" font-size="14" fill="#0f172a" font-weight="400">status</text>
+<text x="1230" y="999" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<rect x="440" y="800" width="300" height="186" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/><path d="M440 836V808a8 8 0 0 1 8-8H732a8 8 0 0 1 8 8V836Z" fill="#15803d"/>
+<text x="452" y="824" font-size="17" font-weight="700" fill="#fff">Expense</text>
+<text x="728" y="824" font-size="13" text-anchor="end" fill="#fff" opacity=".9">finance</text>
+<text x="450" y="855" font-size="11" font-weight="700" fill="#15803d">PK</text>
+<text x="474" y="855" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="730" y="855" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="450" y="879" font-size="11" font-weight="700" fill="#15803d">FK</text>
+<text x="474" y="879" font-size="14" fill="#0f172a" font-weight="600">shift</text>
+<text x="730" y="879" font-size="12.5" text-anchor="end" fill="#64748b">int?</text>
+<text x="474" y="903" font-size="14" fill="#0f172a" font-weight="400">category</text>
+<text x="730" y="903" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<text x="474" y="927" font-size="14" fill="#0f172a" font-weight="400">amount</text>
+<text x="730" y="927" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="474" y="951" font-size="14" fill="#0f172a" font-weight="400">paid_from_cash</text>
+<text x="730" y="951" font-size="12.5" text-anchor="end" fill="#64748b">bool</text>
+<text x="474" y="975" font-size="14" fill="#0f172a" font-weight="400">description</text>
+<text x="730" y="975" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<rect x="60" y="800" width="300" height="306" rx="8" fill="#fff" stroke="#15803d" stroke-width="2"/><path d="M60 836V808a8 8 0 0 1 8-8H352a8 8 0 0 1 8 8V836Z" fill="#15803d"/>
+<text x="72" y="824" font-size="17" font-weight="700" fill="#fff">DailyReport</text>
+<text x="348" y="824" font-size="13" text-anchor="end" fill="#fff" opacity=".9">finance</text>
+<text x="70" y="855" font-size="11" font-weight="700" fill="#15803d">PK</text>
+<text x="94" y="855" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="350" y="855" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="70" y="879" font-size="11" font-weight="700" fill="#15803d">UQ</text>
+<text x="94" y="879" font-size="14" fill="#0f172a" font-weight="400">date</text>
+<text x="350" y="879" font-size="12.5" text-anchor="end" fill="#64748b">date</text>
+<text x="94" y="903" font-size="14" fill="#0f172a" font-weight="400">rentals_count</text>
+<text x="350" y="903" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="94" y="927" font-size="14" fill="#0f172a" font-weight="400">gross_income</text>
+<text x="350" y="927" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="951" font-size="14" fill="#0f172a" font-weight="400">cash_total</text>
+<text x="350" y="951" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="975" font-size="14" fill="#0f172a" font-weight="400">kaspi_total</text>
+<text x="350" y="975" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="999" font-size="14" fill="#0f172a" font-weight="400">card_total</text>
+<text x="350" y="999" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="1023" font-size="14" fill="#0f172a" font-weight="400">commission_total</text>
+<text x="350" y="1023" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="1047" font-size="14" fill="#0f172a" font-weight="400">expenses_total</text>
+<text x="350" y="1047" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="1071" font-size="14" fill="#0f172a" font-weight="400">net_profit</text>
+<text x="350" y="1071" font-size="12.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="94" y="1095" font-size="14" fill="#0f172a" font-weight="400">generated_at</text>
+<text x="350" y="1095" font-size="12.5" text-anchor="end" fill="#64748b">datetime</text>
+<rect x="800" y="130" width="150" height="90" rx="8" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M800 166V138a8 8 0 0 1 8-8H942a8 8 0 0 1 8 8V166Z" fill="#64748b"/>
+<text x="812" y="154" font-size="17" font-weight="700" fill="#fff">Group</text>
+<text x="810" y="185" font-size="11" font-weight="700" fill="#64748b">PK</text>
+<text x="834" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="940" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="810" y="209" font-size="11" font-weight="700" fill="#64748b">UQ</text>
+<text x="834" y="209" font-size="14" fill="#0f172a" font-weight="400">name</text>
+<text x="940" y="209" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<rect x="965" y="130" width="165" height="90" rx="8" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M965 166V138a8 8 0 0 1 8-8H1122a8 8 0 0 1 8 8V166Z" fill="#64748b"/>
+<text x="977" y="154" font-size="17" font-weight="700" fill="#fff">Permission</text>
+<text x="975" y="185" font-size="11" font-weight="700" fill="#64748b">PK</text>
+<text x="999" y="185" font-size="14" fill="#0f172a" font-weight="600">id</text>
+<text x="1120" y="185" font-size="12.5" text-anchor="end" fill="#64748b">int</text>
+<text x="999" y="209" font-size="14" fill="#0f172a" font-weight="400">codename</text>
+<text x="1120" y="209" font-size="12.5" text-anchor="end" fill="#64748b">string</text>
+<line x1="60" y1="1150" x2="110" y2="1150" stroke="#334155" stroke-width="2"/>
+<line x1="102" y1="1143" x2="102" y2="1157" stroke="#334155" stroke-width="2"/>
+<line x1="97" y1="1143" x2="97" y2="1157" stroke="#334155" stroke-width="2"/>
+<text x="124" y="1155" font-size="15" fill="#334155">exactly one</text>
+<line x1="60" y1="1182" x2="110" y2="1182" stroke="#334155" stroke-width="2"/>
+<line x1="102" y1="1175" x2="102" y2="1189" stroke="#334155" stroke-width="2"/>
+<circle cx="94" cy="1182" r="4.5" fill="#fff" stroke="#334155" stroke-width="2"/>
+<text x="124" y="1187" font-size="15" fill="#334155">zero or one</text>
+<line x1="60" y1="1214" x2="110" y2="1214" stroke="#334155" stroke-width="2"/>
+<line x1="97" y1="1214" x2="110" y2="1207" stroke="#334155" stroke-width="2"/>
+<line x1="97" y1="1214" x2="110" y2="1221" stroke="#334155" stroke-width="2"/>
+<circle cx="92" cy="1214" r="4.5" fill="#fff" stroke="#334155" stroke-width="2"/>
+<text x="124" y="1219" font-size="15" fill="#334155">zero or many</text>
+<text x="290" y="1143" font-size="15" fill="#334155">PK primary key, FK foreign key, UQ unique (Product sku and Category name: among rows not deleted), ? can be NULL</text>
+<text x="290" y="1169" font-size="15" fill="#334155">(en, ru, kk): the column also exists in each of the three languages</text>
+<text x="290" y="1195" font-size="15" fill="#334155">Every PSkalar table also has created_at, updated_at and deleted_at (MaintenanceProfile has no deleted_at)</text>
+<text x="290" y="1221" font-size="15" fill="#334155">Group and Permission are built-in Django tables, main columns only</text>
+</svg>
