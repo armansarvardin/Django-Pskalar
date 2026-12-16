@@ -4,7 +4,6 @@ from django.contrib.auth import get_user_model
 from django.core.cache import cache
 
 
-
 # Subtask 1: Product list cache + clear
 class ProductListCacheAccessor:
 
@@ -12,8 +11,10 @@ class ProductListCacheAccessor:
     TIMEOUT = 60 * 5  # 5 minutes
 
     @classmethod
-    def make_key(cls, is_staff: bool, language: str, page: str, page_size: str) -> str:
-        """store:products:list:<staff|customer>:<language>:<page>:<page_size>"""
+    def make_key(
+        cls, is_staff: bool, language: str, page: str, page_size: str
+    ) -> str:
+        """store:products:list:<role>:<language>:<page>:<page_size>"""
         role: str = "staff" if is_staff else "customer"
         return f"{cls.KEY_PREFIX}:{role}:{language}:{page}:{page_size}"
 
@@ -27,9 +28,11 @@ class ProductListCacheAccessor:
 
     @classmethod
     def clear(cls) -> None:
-        """Delete all pages, for all languages. Call it after every change of products."""
-        cache.delete_pattern(f"{cls.KEY_PREFIX}:*")
+        """Delete all pages, for all languages.
 
+        Call it after every change of products.
+        """
+        cache.delete_pattern(f"{cls.KEY_PREFIX}:*")
 
 
 # Subtask 2: Preferred language cache
@@ -45,7 +48,10 @@ class PreferredLanguageCacheAccessor:
 
     @classmethod
     def get(cls, user_id: int | str) -> Optional[str]:
-        """Returns the language from the cache. If it isn't there, from the database."""
+        """Returns the language from the cache.
+
+        If it isn't there, from the database.
+        """
         key: str = cls.make_key(user_id)
         language: Optional[str] = cache.get(key)
 
@@ -70,7 +76,6 @@ class PreferredLanguageCacheAccessor:
         cache.delete(cls.make_key(user_id))
 
 
-
 # Subtask 3: Low-stock alert flag
 class LowStockAlertCacheAccessor:
 
@@ -84,8 +89,13 @@ class LowStockAlertCacheAccessor:
 
     @classmethod
     def mark_sent(cls, product_id: int | str) -> bool:
-        """True if the mark is new (send the email). False if it was already there."""
-        return bool(cache.add(cls.make_key(product_id), 1, timeout=cls.TIMEOUT))
+        """True if the mark is new (send the email).
+
+        False if it was already there.
+        """
+        return bool(
+            cache.add(cls.make_key(product_id), 1, timeout=cls.TIMEOUT)
+        )
 
     @classmethod
     def delete(cls, product_id: int | str) -> None:

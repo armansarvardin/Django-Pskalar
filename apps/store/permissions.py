@@ -7,7 +7,8 @@ from rest_framework.request import Request as DRFRequest
 from apps.auths.models import ClubUser
 from apps.store.models import Sale, SaleItem
 
-#Subtask 1:
+
+# Subtask 1:
 def is_store_staff(user: Any) -> bool:
     return bool(
         user
@@ -19,6 +20,7 @@ def is_store_staff(user: Any) -> bool:
         )
     )
 
+
 class IsStoreStaff(BasePermission):
 
     message = gettext_lazy("Only store staff can do this.")
@@ -27,7 +29,7 @@ class IsStoreStaff(BasePermission):
         return is_store_staff(request.user)
 
 
-#Subtask 2:
+# Subtask 2:
 class IsStoreStaffOrReadOnly(BasePermission):
 
     message = gettext_lazy("Only store staff can change store data.")
@@ -40,14 +42,19 @@ class IsStoreStaffOrReadOnly(BasePermission):
         return is_store_staff(request.user)
 
 
-#Subtask 3:
+# Subtask 3:
 class IsSaleCustomerOrStoreStaff(BasePermission):
 
     message = gettext_lazy("This is not your purchase.")
 
-    def has_object_permission(self, request: DRFRequest, view: Any, obj: Any) -> bool:
+    def has_object_permission(
+        self, request: DRFRequest, view: Any, obj: Any
+    ) -> bool:
         if is_store_staff(request.user):
             return True
 
         sale: Sale = obj.sale if isinstance(obj, SaleItem) else obj
-        return request.method in SAFE_METHODS and sale.customer_id == request.user.id
+        return (
+            request.method in SAFE_METHODS
+            and sale.customer_id == request.user.id
+        )

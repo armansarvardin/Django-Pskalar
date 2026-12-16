@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 
 from settings.conf import *  # noqa
 
-
 # ----------------------------------------------
 # Path
 #
@@ -75,18 +74,13 @@ TEMPLATES = [
     },
 ]
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+    {"NAME": f"django.contrib.auth.password_validation.{name}"}
+    for name in (
+        "UserAttributeSimilarityValidator",
+        "MinimumLengthValidator",
+        "CommonPasswordValidator",
+        "NumericPasswordValidator",
+    )
 ]
 
 # ----------------------------------------------
@@ -103,7 +97,8 @@ LOCALE_PATHS = [
     BASE_DIR / "apps" / "store" / "locale",
     BASE_DIR / "apps" / "finance" / "locale",
     BASE_DIR / "settings" / "locale",
-    BASE_DIR / "settings" / "packages_locale",  # strings Django and Unfold do not translate
+    # Strings that Django and Unfold do not translate.
+    BASE_DIR / "settings" / "packages_locale",
 ]
 TIME_ZONE = "UTC"
 USE_I18N = True
