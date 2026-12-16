@@ -11,7 +11,10 @@ class IPRateThrottle(SimpleRateThrottle):
     """
 
     def get_cache_key(self, request: Request, view: APIView) -> str:
-        return self.cache_format % {'scope': self.scope, 'ident': self.get_ident(request)}
+        return self.cache_format % {
+            'scope': self.scope,
+            'ident': self.get_ident(request),
+        }
 
 
 class LoginRateThrottle(IPRateThrottle):
@@ -25,13 +28,19 @@ class RegisterRateThrottle(IPRateThrottle):
 
 
 class PasswordRateThrottle(IPRateThrottle):
-    """For endpoints that check the current password (change password, delete account)."""
+    """For endpoints that check the current password.
+
+    Used by change password and delete account.
+    """
+
     scope = 'auth_password'
     rate = '5/min'
+
 
 class VerifyRateThrottle(IPRateThrottle):
     scope = 'auth_verify'
     rate = '10/min'
+
 
 class ResendCodeRateThrottle(IPRateThrottle):
     scope = 'auth_resend_code'

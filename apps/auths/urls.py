@@ -7,6 +7,10 @@ router = DefaultRouter()
 router.register(r'users', UserViewSet, basename='users')
 
 urlpatterns = [
-    path('token/refresh/', HeaderTokenRefreshView.as_view(), name='token-refresh'),
+    path(
+        'token/refresh/',
+        HeaderTokenRefreshView.as_view(),
+        name='token-refresh',
+    ),
     *router.urls,
 ]
