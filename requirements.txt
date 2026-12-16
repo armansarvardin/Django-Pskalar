@@ -8,3 +8,4 @@ celery[redis]==5.7.0
 django-modeltranslation==0.20.6
 django-cors-headers==4.9.0
 python-decouple==3.8
+psycopg[binary]==3.3.10

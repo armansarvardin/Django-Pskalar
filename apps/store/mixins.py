@@ -20,11 +20,15 @@ class DRFResponseMixin:
     ) -> DRFResponse:
 
         if many and paginator is not None:
-            page: list[Any] = paginator.paginate_queryset(data, request, view=self)
+            page: list[Any] = paginator.paginate_queryset(
+                data, request, view=self
+            )
             serializer: Serializer = serializer_class(
                 page, many=True, context={"request": request}
             )
             return paginator.get_paginated_response(serializer.data)
 
-        serializer = serializer_class(data, many=many, context={"request": request})
+        serializer = serializer_class(
+            data, many=many, context={"request": request}
+        )
         return DRFResponse(data=serializer.data, status=status_code)

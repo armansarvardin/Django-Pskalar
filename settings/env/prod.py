@@ -2,7 +2,6 @@ from decouple import Csv, config
 
 from settings.base import *  # noqa
 
-
 DEBUG = False
 
 ALLOWED_HOSTS = config("PSKALAR_ALLOWED_HOSTS", cast=Csv())

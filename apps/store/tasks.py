@@ -6,7 +6,7 @@ from typing import Optional
 from celery import shared_task
 from django.conf import settings
 from django.core.mail import send_mail
-from django.db.models import DecimalField, F, Q, Sum
+from django.db.models import DecimalField, F, Q, QuerySet, Sum
 from django.utils import timezone, translation
 from django.utils.translation import gettext
 
@@ -15,8 +15,10 @@ from apps.store.caches import LowStockAlertCacheAccessor
 from apps.store.models import Product, Sale, SaleItem
 
 
-def get_active_users_with_email():
-    return ClubUser.objects.filter(is_active=True, deleted_at__isnull=True).exclude(email="")
+def get_active_users_with_email() -> QuerySet[ClubUser]:
+    return ClubUser.objects.filter(
+        is_active=True, deleted_at__isnull=True
+    ).exclude(email="")
 
 
 # ---------------------------------------------------------------
@@ -33,7 +35,9 @@ def send_sale_receipt(sale_id: int) -> Optional[str]:
     sale: Optional[Sale] = (
         Sale.objects.select_related("customer")
         .prefetch_related("items__product")
-        .filter(pk=sale_id, status=Sale.Status.COMPLETED, deleted_at__isnull=True)
+        .filter(
+            pk=sale_id, status=Sale.Status.COMPLETED, deleted_at__isnull=True
+        )
         .first()
     )
     if sale is None or sale.customer is None or not sale.customer.email:
@@ -45,13 +49,19 @@ def send_sale_receipt(sale_id: int) -> Optional[str]:
         for item in sale.active_items:
             lines.append(
                 gettext("%(quantity)s x %(product)s = %(subtotal)s KZT")
-                % {"quantity": item.quantity, "product": item.product.name, "subtotal": item.subtotal}
+                % {
+                    "quantity": item.quantity,
+                    "product": item.product.name,
+                    "subtotal": item.subtotal,
+                }
             )
         lines.append("")
         lines.append(gettext("Total: %(total)s KZT") % {"total": sale.total})
         message: str = "\n".join(lines)
 
-    send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [sale.customer.email])
+    send_mail(
+        subject, message, settings.DEFAULT_FROM_EMAIL, [sale.customer.email]
+    )
     return f"Receipt for sale #{sale.pk} sent to {sale.customer.email}"
 
 
@@ -65,7 +75,10 @@ def send_sale_receipt(sale_id: int) -> Optional[str]:
     max_retries=3,
 )
 def notify_low_stock(product_id: int) -> Optional[str]:
-    """Email the store staff that a product needs a restock. At most once a day per product."""
+    """Email the store staff that a product needs a restock.
+
+    At most once a day per product.
+    """
     product: Optional[Product] = Product.objects.filter(
         pk=product_id, deleted_at__isnull=True
     ).first()
@@ -85,13 +98,24 @@ def notify_low_stock(product_id: int) -> Optional[str]:
     try:
         for user in staff:
             with translation.override(user.preferred_language):
-                subject: str = gettext("Low stock: %(product)s") % {"product": product.name}
+                subject: str = gettext("Low stock: %(product)s") % {
+                    "product": product.name
+                }
                 message: str = gettext(
-                    "Only %(stock)s left of %(product)s (SKU %(sku)s). Please restock."
-                ) % {"stock": product.stock, "product": product.name, "sku": product.sku}
-            send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [user.email])
+                    "Only %(stock)s left of %(product)s (SKU %(sku)s). "
+                    "Please restock."
+                ) % {
+                    "stock": product.stock,
+                    "product": product.name,
+                    "sku": product.sku,
+                }
+            send_mail(
+                subject, message, settings.DEFAULT_FROM_EMAIL, [user.email]
+            )
     except (SMTPException, OSError):
-        LowStockAlertCacheAccessor.delete(product.pk)  # so the retry can send again
+        LowStockAlertCacheAccessor.delete(
+            product.pk
+        )  # so the retry can send again
         raise
 
     return f"Low stock alert for {product.sku} sent to {len(staff)} staff"
@@ -102,7 +126,10 @@ def notify_low_stock(product_id: int) -> Optional[str]:
 #
 @shared_task(name="store.send_daily_report")
 def send_daily_store_report() -> str:
-    """Every morning: the owners get yesterday's sales and the products to restock."""
+    """Every morning:
+
+    the owners get yesterday's sales and the products to restock.
+    """
     since = timezone.now() - timedelta(days=1)
 
     completed_sales = Sale.objects.filter(
@@ -119,8 +146,14 @@ def send_daily_store_report() -> str:
             F("quantity") * F("unit_price"),
             output_field=DecimalField(max_digits=12, decimal_places=2),
         )
-    )["total"] or Decimal("0")
-    open_count: int = Sale.objects.filter(deleted_at__isnull=True, status=Sale.Status.OPEN).count()
+    )[
+        "total"
+    ] or Decimal(
+        "0"
+    )
+    open_count: int = Sale.objects.filter(
+        deleted_at__isnull=True, status=Sale.Status.OPEN
+    ).count()
     low_products: list[Product] = list(
         Product.objects.filter(
             deleted_at__isnull=True,
@@ -148,11 +181,16 @@ def send_daily_store_report() -> str:
             if low_products:
                 lines.append(gettext("Products to restock:"))
                 for product in low_products:
-                    lines.append(f"- {product.name} ({product.sku}): {product.stock}")
+                    lines.append(
+                        f"- {product.name} ({product.sku}): {product.stock}"
+                    )
             else:
                 lines.append(gettext("All products are in stock."))
             message: str = "\n".join(lines)
 
         send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [owner.email])
 
-    return f"Report sent to {len(owners)} owners: {sales_count} sales, {revenue} KZT"
+    return (
+        f"Report sent to {len(owners)} owners: "
+        f"{sales_count} sales, {revenue} KZT"
+    )

@@ -4,13 +4,18 @@ from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from apps.store.caches import PreferredLanguageCacheAccessor, ProductListCacheAccessor
+from apps.store.caches import (
+    PreferredLanguageCacheAccessor,
+    ProductListCacheAccessor,
+)
 from apps.store.models import Category, Product
 
 
 @receiver(post_save, sender=Product)
 @receiver(post_save, sender=Category)
-def clear_product_list_cache(sender: Any, instance: Any, **kwargs: Any) -> None:
+def clear_product_list_cache(
+    sender: Any, instance: Any, **kwargs: Any
+) -> None:
     ProductListCacheAccessor.clear()
 
 

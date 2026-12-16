@@ -1,6 +1,7 @@
 from typing import Any, Optional
 
 from django.db import transaction
+from django.db.models import QuerySet
 from django.utils.translation import get_language, gettext, gettext_lazy
 from rest_framework.decorators import action
 from rest_framework.request import Request as DRFRequest
@@ -14,7 +15,11 @@ from rest_framework.status import (
 )
 from rest_framework.viewsets import ViewSet
 
-from apps.store.caches import LowStockAlertCacheAccessor, ProductListCacheAccessor
+from apps.abstracts.filters import get_query_filters
+from apps.store.caches import (
+    LowStockAlertCacheAccessor,
+    ProductListCacheAccessor,
+)
 from apps.store.decorators import (
     find_queryset_object_by_query_pk,
     throttle,
@@ -23,7 +28,10 @@ from apps.store.decorators import (
 from apps.store.mixins import DRFResponseMixin
 from apps.store.tasks import notify_low_stock, send_sale_receipt
 from apps.store.models import Category, Product, Sale, SaleItem
-from apps.store.paginators import StoreCursorPagination, StorePageNumberPagination
+from apps.store.paginators import (
+    StoreCursorPagination,
+    StorePageNumberPagination,
+)
 from apps.store.permissions import (
     IsSaleCustomerOrStoreStaff,
     IsStoreStaff,
@@ -33,16 +41,20 @@ from apps.store.permissions import (
 from apps.store.serializers import (
     CategoryCreateSerializer,
     CategoryDetailSerializer,
+    CategoryFilterSerializer,
     CategoryListSerializer,
     CategoryUpdateSerializer,
     ProductCreateSerializer,
     ProductDetailSerializer,
+    ProductFilterSerializer,
     ProductListSerializer,
     ProductRestockSerializer,
     ProductUpdateSerializer,
     SaleCreateSerializer,
     SaleDetailSerializer,
+    SaleFilterSerializer,
     SaleItemCreateSerializer,
+    SaleItemFilterSerializer,
     SaleItemListSerializer,
     SaleItemUpdateSerializer,
     SaleListSerializer,
@@ -65,7 +77,6 @@ def change_stock(product_id: int, amount: int) -> Optional[Product]:
     return product
 
 
-
 # Subtask 1: CRUD for Category (can't delete while it has products)
 class CategoryViewSet(DRFResponseMixin, ViewSet):
     """
@@ -76,18 +87,23 @@ class CategoryViewSet(DRFResponseMixin, ViewSet):
     permission_classes = (IsStoreStaffOrReadOnly,)
     queryset = Category.objects.filter(deleted_at__isnull=True)
 
-    def list(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def list(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /categories"""
+        filters = get_query_filters(request, CategoryFilterSerializer)
         return self.get_drf_response(
             request=request,
-            data=self.queryset.order_by("id"),
+            data=self.queryset.filter(**filters).order_by("id"),
             serializer_class=CategoryListSerializer,
             many=True,
             paginator=StorePageNumberPagination(),
         )
 
     @validate_serializer_data(serializer_class=CategoryCreateSerializer)
-    def create(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def create(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """POST /categories"""
         category: Category = kwargs["serializer"].save()
         return self.get_drf_response(
@@ -97,8 +113,12 @@ class CategoryViewSet(DRFResponseMixin, ViewSet):
             status_code=HTTP_201_CREATED,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Category"))
-    def retrieve(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Category")
+    )
+    def retrieve(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /categories/<id>"""
         return self.get_drf_response(
             request=request,
@@ -106,9 +126,13 @@ class CategoryViewSet(DRFResponseMixin, ViewSet):
             serializer_class=CategoryDetailSerializer,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Category"))
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Category")
+    )
     @validate_serializer_data(serializer_class=CategoryUpdateSerializer)
-    def update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PUT /categories/<id> (all fields) and PATCH (some fields)"""
         category: Category = kwargs["serializer"].save()
         return self.get_drf_response(
@@ -117,24 +141,34 @@ class CategoryViewSet(DRFResponseMixin, ViewSet):
             serializer_class=CategoryDetailSerializer,
         )
 
-    def partial_update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def partial_update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PATCH /categories/<id>"""
         return self.update(request, *args, **kwargs)
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Category"))
-    def destroy(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Category")
+    )
+    def destroy(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """DELETE /categories/<id> (soft delete)"""
         category: Category = kwargs["object"]
 
         if category.products.filter(deleted_at__isnull=True).exists():
             return DRFResponse(
-                data={"detail": gettext("This category still has products. Move or delete them first.")},
+                data={
+                    "detail": gettext(
+                        "This category still has products. "
+                        "Move or delete them first."
+                    )
+                },
                 status=HTTP_400_BAD_REQUEST,
             )
 
         category.delete()
         return DRFResponse(status=HTTP_204_NO_CONTENT)
-
 
 
 # Subtasks 2-4: CRUD for Product (with list cache) + low-stock + restock
@@ -147,14 +181,22 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
     permission_classes = (IsStoreStaffOrReadOnly,)
     queryset = Product.objects.filter(deleted_at__isnull=True)
 
-    def get_visible_products(self, request: DRFRequest):
-        """Staff: every product. Customer: only active products in active categories."""
+    def get_visible_products(self, request: DRFRequest) -> QuerySet[Product]:
+        """Staff:
+
+        every product. Customer: only active products in active categories.
+        """
         if is_store_staff(request.user):
             return self.queryset
-        return self.queryset.filter(is_active=True, category__deleted_at__isnull=True)
+        return self.queryset.filter(
+            is_active=True, category__deleted_at__isnull=True
+        )
 
-    def list(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
-        """GET /products (one page, cached in Redis)"""
+    def list(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
+        """GET /products (one page, cached in Redis unless it is filtered)"""
+        filters = get_query_filters(request, ProductFilterSerializer)
         key: str = ProductListCacheAccessor.make_key(
             is_staff=is_store_staff(request.user),
             language=get_language(),
@@ -164,22 +206,27 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
             ),
         )
 
-        cached_data = ProductListCacheAccessor.get(key)
+        cached_data = None if filters else ProductListCacheAccessor.get(key)
         if cached_data is not None:
             return DRFResponse(data=cached_data, status=HTTP_200_OK)
 
         response: DRFResponse = self.get_drf_response(
             request=request,
-            data=self.get_visible_products(request).order_by("id"),
+            data=self.get_visible_products(request)
+            .filter(**filters)
+            .order_by("id"),
             serializer_class=ProductListSerializer,
             many=True,
             paginator=StorePageNumberPagination(),
         )
-        ProductListCacheAccessor.set(key, response.data)
+        if not filters:
+            ProductListCacheAccessor.set(key, response.data)
         return response
 
     @validate_serializer_data(serializer_class=ProductCreateSerializer)
-    def create(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def create(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """POST /products"""
         product: Product = kwargs["serializer"].save()
         return self.get_drf_response(
@@ -189,8 +236,12 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
             status_code=HTTP_201_CREATED,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Product"))
-    def retrieve(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Product")
+    )
+    def retrieve(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /products/<id>"""
         product: Product = kwargs["object"]
 
@@ -206,9 +257,13 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
             serializer_class=ProductDetailSerializer,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Product"))
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Product")
+    )
     @validate_serializer_data(serializer_class=ProductUpdateSerializer)
-    def update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PUT /products/<id> and PATCH (stock can't be changed here)"""
         product: Product = kwargs["serializer"].save()
         return self.get_drf_response(
@@ -217,12 +272,18 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
             serializer_class=ProductDetailSerializer,
         )
 
-    def partial_update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def partial_update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PATCH /products/<id>"""
         return self.update(request, *args, **kwargs)
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Product"))
-    def destroy(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Product")
+    )
+    def destroy(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """DELETE /products/<id> (soft delete)"""
         kwargs["object"].delete()
         return DRFResponse(status=HTTP_204_NO_CONTENT)
@@ -234,12 +295,22 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
         url_path="low-stock",
         permission_classes=(IsStoreStaff,),
     )
-    def low_stock(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
-        """GET /products/low-stock: products to restock, the lowest stock first"""
-        products = self.queryset.filter(
-            is_active=True,
-            stock__lte=Product.LOW_STOCK_LIMIT,
-        ).order_by("stock", "id")
+    def low_stock(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
+        """GET /products/low-stock:
+
+        products to restock, the lowest stock first
+        """
+        filters = get_query_filters(request, ProductFilterSerializer)
+        products = (
+            self.queryset.filter(
+                is_active=True,
+                stock__lte=Product.LOW_STOCK_LIMIT,
+            )
+            .filter(**filters)
+            .order_by("stock", "id")
+        )
 
         return self.get_drf_response(
             request=request,
@@ -257,14 +328,20 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
         permission_classes=(IsStoreStaff,),
     )
     @throttle(rate="10/m", scope="user_or_ip")
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Product"))
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Product")
+    )
     @validate_serializer_data(serializer_class=ProductRestockSerializer)
-    def restock(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def restock(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """POST /products/<id>/restock  {"quantity": 10}"""
         quantity: int = kwargs["validated_data"]["quantity"]
 
         with transaction.atomic():
-            product: Product = Product.objects.select_for_update().get(pk=kwargs["object"].pk)
+            product: Product = Product.objects.select_for_update().get(
+                pk=kwargs["object"].pk
+            )
             product.stock += quantity
             product.save(update_fields=("stock", "updated_at"))
 
@@ -277,6 +354,7 @@ class ProductViewSet(DRFResponseMixin, ViewSet):
             serializer_class=ProductDetailSerializer,
         )
 
+
 # ---------------------------------------------------------------
 # Subtasks 1, 3, 4: CRUD for Sale + complete + cancel
 #
@@ -287,11 +365,16 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
     """
 
     permission_classes = (IsStoreStaffOrReadOnly, IsSaleCustomerOrStoreStaff)
-    queryset = Sale.objects.filter(deleted_at__isnull=True).prefetch_related("items__product")
+    queryset = Sale.objects.filter(deleted_at__isnull=True).prefetch_related(
+        "items__product"
+    )
 
-    def list(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def list(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /sales (newest first, cursor pages)"""
-        sales = self.queryset
+        filters = get_query_filters(request, SaleFilterSerializer)
+        sales = self.queryset.filter(**filters)
         if not is_store_staff(request.user):
             sales = sales.filter(customer=request.user)
 
@@ -304,7 +387,9 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
         )
 
     @validate_serializer_data(serializer_class=SaleCreateSerializer)
-    def create(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def create(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """POST /sales  {"customer": 3, "note": "..."}  -> a new OPEN sale"""
         sale: Sale = kwargs["serializer"].save(cashier=request.user)
         return self.get_drf_response(
@@ -314,8 +399,12 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
             status_code=HTTP_201_CREATED,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale"))
-    def retrieve(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale")
+    )
+    def retrieve(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /sales/<id>"""
         return self.get_drf_response(
             request=request,
@@ -323,10 +412,14 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
             serializer_class=SaleDetailSerializer,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale"))
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale")
+    )
     @validate_serializer_data(serializer_class=SaleUpdateSerializer)
-    def update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
-        """PUT/PATCH /sales/<id> (only while OPEN, checked in the serializer)"""
+    def update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
+        """PUT/PATCH /sales/<id> (the serializer allows only OPEN sales)"""
         sale: Sale = kwargs["serializer"].save()
         return self.get_drf_response(
             request=request,
@@ -334,12 +427,18 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
             serializer_class=SaleDetailSerializer,
         )
 
-    def partial_update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def partial_update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PATCH /sales/<id>"""
         return self.update(request, *args, **kwargs)
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale"))
-    def destroy(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale")
+    )
+    def destroy(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """DELETE /sales/<id>: only a canceled sale or an empty open sale"""
         sale: Sale = kwargs["object"]
 
@@ -347,7 +446,12 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
             sale.status == Sale.Status.OPEN and sale.active_items
         ):
             return DRFResponse(
-                data={"detail": gettext("Only a canceled sale or an empty open sale can be deleted.")},
+                data={
+                    "detail": gettext(
+                        "Only a canceled sale or "
+                        "an empty open sale can be deleted."
+                    )
+                },
                 status=HTTP_400_BAD_REQUEST,
             )
 
@@ -356,19 +460,29 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
 
     # Subtask 3: POST /sales/<id>/complete
     @action(detail=True, methods=("POST",), url_path="complete")
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale"))
-    def complete(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale")
+    )
+    def complete(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """OPEN -> COMPLETED"""
         sale: Sale = kwargs["object"]
 
         if sale.status != Sale.Status.OPEN:
             return DRFResponse(
-                data={"detail": gettext("Only an open sale can be completed.")},
+                data={
+                    "detail": gettext("Only an open sale can be completed.")
+                },
                 status=HTTP_400_BAD_REQUEST,
             )
         if not sale.active_items:
             return DRFResponse(
-                data={"detail": gettext("Add at least one item before completing the sale.")},
+                data={
+                    "detail": gettext(
+                        "Add at least one item before completing the sale."
+                    )
+                },
                 status=HTTP_400_BAD_REQUEST,
             )
 
@@ -385,8 +499,12 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
 
     # Subtask 4: POST /sales/<id>/cancel
     @action(detail=True, methods=("POST",), url_path="cancel")
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale"))
-    def cancel(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale")
+    )
+    def cancel(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """OPEN or COMPLETED -> CANCELED, all items go back to stock"""
         sale: Sale = kwargs["object"]
 
@@ -409,7 +527,6 @@ class SaleViewSet(DRFResponseMixin, ViewSet):
         )
 
 
-
 # Subtask 2: CRUD for SaleItem
 class SaleItemViewSet(DRFResponseMixin, ViewSet):
     """
@@ -423,15 +540,14 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
         sale__deleted_at__isnull=True,
     ).select_related("product", "sale")
 
-    def list(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def list(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /sale-items, or GET /sale-items?sale=5 for one sale"""
-        items = self.queryset
+        filters = get_query_filters(request, SaleItemFilterSerializer)
+        items = self.queryset.filter(**filters)
         if not is_store_staff(request.user):
             items = items.filter(sale__customer=request.user)
-
-        sale_id: str = request.query_params.get("sale", "")
-        if sale_id.isdigit():
-            items = items.filter(sale_id=sale_id)
 
         return self.get_drf_response(
             request=request,
@@ -443,7 +559,9 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
 
     @throttle(rate="5/s", scope="user")
     @validate_serializer_data(serializer_class=SaleItemCreateSerializer)
-    def create(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def create(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """POST /sale-items  {"sale": 1, "product": 2, "quantity": 3}"""
         sale: Sale = kwargs["validated_data"]["sale"]
         product: Product = kwargs["validated_data"]["product"]
@@ -453,7 +571,11 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
             product = change_stock(product.id, -quantity)
             if product is None:
                 return DRFResponse(
-                    data={"quantity": [gettext("Not enough of this product in stock.")]},
+                    data={
+                        "quantity": [
+                            gettext("Not enough of this product in stock.")
+                        ]
+                    },
                     status=HTTP_400_BAD_REQUEST,
                 )
             item: SaleItem = SaleItem.objects.create(
@@ -472,8 +594,12 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
             status_code=HTTP_201_CREATED,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale item"))
-    def retrieve(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale item")
+    )
+    def retrieve(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """GET /sale-items/<id>"""
         return self.get_drf_response(
             request=request,
@@ -481,19 +607,31 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
             serializer_class=SaleItemListSerializer,
         )
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale item"))
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale item")
+    )
     @validate_serializer_data(serializer_class=SaleItemUpdateSerializer)
-    def update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PUT/PATCH /sale-items/<id>  {"quantity": 5}"""
         item: SaleItem = kwargs["object"]
-        new_quantity: int = kwargs["validated_data"].get("quantity", item.quantity)
-        difference: int = new_quantity - item.quantity  # +2 = sell 2 more, -2 = 2 back
+        new_quantity: int = kwargs["validated_data"].get(
+            "quantity", item.quantity
+        )
+        difference: int = (
+            new_quantity - item.quantity
+        )  # +2 = sell 2 more, -2 = 2 back
 
         with transaction.atomic():
             product = change_stock(item.product_id, -difference)
             if product is None:
                 return DRFResponse(
-                    data={"quantity": [gettext("Not enough of this product in stock.")]},
+                    data={
+                        "quantity": [
+                            gettext("Not enough of this product in stock.")
+                        ]
+                    },
                     status=HTTP_400_BAD_REQUEST,
                 )
             item.quantity = new_quantity
@@ -508,18 +646,31 @@ class SaleItemViewSet(DRFResponseMixin, ViewSet):
             serializer_class=SaleItemListSerializer,
         )
 
-    def partial_update(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
+    def partial_update(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
         """PATCH /sale-items/<id>"""
         return self.update(request, *args, **kwargs)
 
-    @find_queryset_object_by_query_pk(queryset=queryset, entity_name=gettext_lazy("Sale item"))
-    def destroy(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
-        """DELETE /sale-items/<id>: only in an OPEN sale, the items go back to stock"""
+    @find_queryset_object_by_query_pk(
+        queryset=queryset, entity_name=gettext_lazy("Sale item")
+    )
+    def destroy(
+        self, request: DRFRequest, *args: Any, **kwargs: Any
+    ) -> DRFResponse:
+        """DELETE /sale-items/<id>:
+
+        only in an OPEN sale, the items go back to stock
+        """
         item: SaleItem = kwargs["object"]
 
         if item.sale.status != Sale.Status.OPEN:
             return DRFResponse(
-                data={"detail": gettext("Items can be removed only from an open sale.")},
+                data={
+                    "detail": gettext(
+                        "Items can be removed only from an open sale."
+                    )
+                },
                 status=HTTP_400_BAD_REQUEST,
             )
 

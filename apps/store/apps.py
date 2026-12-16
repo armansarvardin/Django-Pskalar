@@ -9,4 +9,4 @@ class StoreConfig(AppConfig):
     verbose_name = gettext_lazy("Store")
 
     def ready(self) -> None:
-        from apps.store import signals
+        from apps.store import signals  # noqa: F401
