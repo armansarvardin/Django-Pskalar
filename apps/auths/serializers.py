@@ -3,18 +3,19 @@ from typing import Any
 from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed, PermissionDenied
 
 from apps.auths import verification
 from apps.auths.models import ClubUser
 
-EMAIL_TAKEN_MESSAGE = "The given email is already taken in our system"
-INVALID_CREDENTIALS_ERROR = "Credentials for the user are wrong"
-WRONG_PASSWORD_ERROR = "The current password is wrong"
-SAME_PASSWORD_ERROR = "The new password must differ from the current one"
-EMAIL_NOT_VERIFIED_ERROR = "Email is not verified"
-INVALID_CODE_ERROR = "The verification code is invalid or has expired"
+EMAIL_TAKEN_MESSAGE = _("The given email is already taken in our system")
+INVALID_CREDENTIALS_ERROR = _("Credentials for the user are wrong")
+WRONG_PASSWORD_ERROR = _("The current password is wrong")
+SAME_PASSWORD_ERROR = _("The new password must differ from the current one")
+EMAIL_NOT_VERIFIED_ERROR = _("Email is not verified")
+INVALID_CODE_ERROR = _("The verification code is invalid or has expired")
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -44,19 +45,28 @@ class RegisterSerializer(serializers.ModelSerializer):
         return email
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
-        password_validation.validate_password(attrs['password'], ClubUser(**{
+        profile = {
             key: value for key, value in attrs.items() if key != 'password'
-        }))
+        }
+        password_validation.validate_password(
+            attrs['password'], ClubUser(**profile),
+        )
         return attrs
 
     def create(self, validated_data: dict[str, Any]) -> ClubUser:
-        # Two requests with the same email can both pass validate_email; the unique index stops the second one.
+        # Two requests with the same email can both pass validate_email;
+        # the unique index stops the second one.
         try:
             with transaction.atomic():
-                # New sign-ups must confirm their email; the model default (True) keeps existing/admin users verified.
-                return ClubUser.objects.create_user(**validated_data, is_email_verified=False)
+                # New sign-ups must confirm their email; the model default
+                # (True) keeps existing and admin-made users verified.
+                return ClubUser.objects.create_user(
+                    **validated_data, is_email_verified=False,
+                )
         except IntegrityError as error:
-            raise serializers.ValidationError({'email': [EMAIL_TAKEN_MESSAGE]}) from error
+            raise serializers.ValidationError(
+                {'email': [EMAIL_TAKEN_MESSAGE]},
+            ) from error
 
 
 class LoginSerializer(serializers.Serializer):
@@ -64,12 +74,18 @@ class LoginSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
-        user = ClubUser.objects.filter(email=attrs['email'].lower()).first()
+        email: str = attrs['email'].lower()
+        user = ClubUser.objects.filter(email=email).first()
         if user is None:
-            # Hash anyway so an unknown email takes as long as a wrong password.
+            # Hash anyway so an unknown email takes as long as a wrong
+            # password.
             ClubUser().set_password(attrs['password'])
             raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
-        if not user.check_password(attrs['password']) or not user.is_active or user.deleted_at is not None:
+        if (
+            not user.check_password(attrs['password'])
+            or not user.is_active
+            or user.deleted_at is not None
+        ):
             raise AuthenticationFailed(INVALID_CREDENTIALS_ERROR)
         if not user.is_email_verified:
             raise PermissionDenied(EMAIL_NOT_VERIFIED_ERROR)
@@ -83,6 +99,7 @@ class LogoutSerializer(serializers.Serializer):
 
 class CurrentPasswordSerializer(serializers.Serializer):
     """Confirms a sensitive action with the user's current password."""
+
     password = serializers.CharField(write_only=True)
 
     def validate_password(self, value: str) -> str:
@@ -102,11 +119,17 @@ class PasswordChangeSerializer(serializers.Serializer):
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if attrs['old_password'] == attrs['new_password']:
-            raise serializers.ValidationError({'new_password': [SAME_PASSWORD_ERROR]})
+            raise serializers.ValidationError(
+                {'new_password': [SAME_PASSWORD_ERROR]},
+            )
         try:
-            password_validation.validate_password(attrs['new_password'], self.context['request'].user)
+            password_validation.validate_password(
+                attrs['new_password'], self.context['request'].user,
+            )
         except DjangoValidationError as error:
-            raise serializers.ValidationError({'new_password': list(error.messages)}) from error
+            raise serializers.ValidationError(
+                {'new_password': list(error.messages)},
+            ) from error
         return attrs
 
     def save(self, **kwargs: Any) -> ClubUser:
@@ -117,18 +140,49 @@ class PasswordChangeSerializer(serializers.Serializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    """Read serializer: what the API returns about a user."""
+
     class Meta:
         model = ClubUser
-        fields = ['id', 'email', 'first_name', 'last_name', 'phone_number', 'address', 'role', 'preferred_language', 'is_email_verified']
-        read_only_fields = ('id', 'email', 'role', 'is_email_verified')
+        fields = [
+            'id',
+            'email',
+            'first_name',
+            'last_name',
+            'phone_number',
+            'address',
+            'role',
+            'preferred_language',
+            'is_email_verified',
+        ]
+        read_only_fields = fields
+
+
+class UserUpdateSerializer(serializers.ModelSerializer):
+    """Write serializer for PATCH /me: only the fields a user may change."""
+
+    class Meta:
+        model = ClubUser
+        fields = [
+            'first_name',
+            'last_name',
+            'phone_number',
+            'address',
+            'preferred_language',
+        ]
 
 
 class VerifyEmailSerializer(serializers.Serializer):
     email = serializers.EmailField()
-    code = serializers.CharField(min_length=verification.CODE_LENGTH, max_length=verification.CODE_LENGTH)
+    code = serializers.CharField(
+        min_length=verification.CODE_LENGTH,
+        max_length=verification.CODE_LENGTH,
+    )
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
-        user = ClubUser.objects.awaiting_verification().filter(email=attrs['email'].lower()).first()
+        user = ClubUser.objects.awaiting_verification().filter(
+            email=attrs['email'].lower(),
+        ).first()
         if user is None or not verification.check_code(user.pk, attrs['code']):
             raise serializers.ValidationError({'code': [INVALID_CODE_ERROR]})
         attrs['user'] = user
