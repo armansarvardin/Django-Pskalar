@@ -58,3 +58,45 @@ msgstr "Рұқсаттар"
 
 msgid "Important dates"
 msgstr "Маңызды күндер"
+
+msgid "The given email is already taken in our system"
+msgstr "Бұл эл. пошта жүйемізде бұрыннан тіркелген"
+
+msgid "Credentials for the user are wrong"
+msgstr "Эл. пошта немесе құпиясөз қате"
+
+msgid "The current password is wrong"
+msgstr "Ағымдағы құпиясөз қате"
+
+msgid "The new password must differ from the current one"
+msgstr "Жаңа құпиясөз ағымдағысынан өзгеше болуы керек"
+
+msgid "Email is not verified"
+msgstr "Эл. пошта расталмаған"
+
+msgid "The verification code is invalid or has expired"
+msgstr "Растау коды қате немесе оның мерзімі өтіп кеткен"
+
+msgid ""
+"If the account exists and is awaiting verification, a new code has been sent"
+msgstr ""
+"Аккаунт бар болса және растауды күтіп тұрса, поштаға жаңа код жіберілді"
+
+msgid "Your PSkalar verification code"
+msgstr "Сіздің PSkalar растау кодыңыз"
+
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Your PSkalar verification code is: %(code)s\n"
+"\n"
+"The code expires in %(minutes)s minutes. If you did not sign up for PSkalar, "
+"you can ignore this email."
+msgstr ""
+"Сәлеметсіз бе, %(name)s!\n"
+"\n"
+"Сіздің PSkalar растау кодыңыз: %(code)s\n"
+"\n"
+"Код %(minutes)s минут бойы жарамды. Егер PSkalar-да тіркелмеген болсаңыз, "
+"бұл хатты елемеуге болады."

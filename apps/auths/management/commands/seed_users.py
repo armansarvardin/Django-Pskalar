@@ -2,7 +2,11 @@ import random
 from typing import Any
 
 from django.contrib.auth.hashers import make_password
-from django.core.management.base import BaseCommand, CommandError, CommandParser
+from django.core.management.base import (
+    BaseCommand,
+    CommandError,
+    CommandParser,
+)
 
 from apps.auths.models import ClubUser
 
@@ -48,13 +52,16 @@ class Command(BaseCommand):
         password: str = options["password"]
         if len(password) < self.MIN_PASSWORD_LEN:
             raise CommandError(
-                f"--password must be at least {self.MIN_PASSWORD_LEN} characters"
+                "--password must be at least "
+                f"{self.MIN_PASSWORD_LEN} characters"
             )
 
         users: list[ClubUser] = self.__create_users(password)
 
         if users:
-            self.stdout.write(self.style.SUCCESS(f"Created {len(users)} users."))
+            self.stdout.write(
+                self.style.SUCCESS(f"Created {len(users)} users."),
+            )
         else:
             self.stdout.write(self.style.WARNING("Nothing new to create."))
 
@@ -67,7 +74,9 @@ class Command(BaseCommand):
 
         new_users: list[ClubUser] = []
         for first_name, last_name in self.PEOPLE:
-            email: str = f"{first_name.lower()}.{last_name.lower()}@example.com"
+            email: str = (
+                f"{first_name.lower()}.{last_name.lower()}@example.com"
+            )
             if email in used_emails:
                 continue
             used_emails.add(email)

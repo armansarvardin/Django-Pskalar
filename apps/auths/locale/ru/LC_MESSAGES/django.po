@@ -60,3 +60,45 @@ msgstr "Права доступа"
 
 msgid "Important dates"
 msgstr "Важные даты"
+
+msgid "The given email is already taken in our system"
+msgstr "Этот адрес эл. почты уже зарегистрирован в нашей системе"
+
+msgid "Credentials for the user are wrong"
+msgstr "Неверный адрес эл. почты или пароль"
+
+msgid "The current password is wrong"
+msgstr "Текущий пароль указан неверно"
+
+msgid "The new password must differ from the current one"
+msgstr "Новый пароль должен отличаться от текущего"
+
+msgid "Email is not verified"
+msgstr "Адрес эл. почты не подтверждён"
+
+msgid "The verification code is invalid or has expired"
+msgstr "Код подтверждения неверен или его срок истёк"
+
+msgid ""
+"If the account exists and is awaiting verification, a new code has been sent"
+msgstr ""
+"Если аккаунт существует и ждёт подтверждения, на почту отправлен новый код"
+
+msgid "Your PSkalar verification code"
+msgstr "Ваш код подтверждения PSkalar"
+
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Your PSkalar verification code is: %(code)s\n"
+"\n"
+"The code expires in %(minutes)s minutes. If you did not sign up for PSkalar, "
+"you can ignore this email."
+msgstr ""
+"Здравствуйте, %(name)s!\n"
+"\n"
+"Ваш код подтверждения PSkalar: %(code)s\n"
+"\n"
+"Код действует %(minutes)s минут. Если вы не регистрировались в PSkalar, "
+"просто проигнорируйте это письмо."

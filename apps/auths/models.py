@@ -20,20 +20,35 @@ class ClubUserQuerySet(SoftDeleteQuerySet):
         return self.alive().filter(is_active=True, is_email_verified=False)
 
 
-class CustomUserManager(BaseUserManager.from_queryset(ClubUserQuerySet)):  # type: ignore[misc]
+_ClubUserBaseManager = BaseUserManager.from_queryset(ClubUserQuerySet)
+
+
+class CustomUserManager(_ClubUserBaseManager):  # type: ignore[misc,valid-type]
     use_in_migrations = True
 
-    def create_user(self, email: str, password: str | None = None, **extra_fields: Any) -> 'ClubUser':
+    def create_user(
+        self,
+        email: str,
+        password: str | None = None,
+        **extra_fields: Any,
+    ) -> 'ClubUser':
         if not email:
             raise ValueError("Email is not given")
         extra_fields.setdefault('is_staff', False)
         extra_fields.setdefault('is_superuser', False)
-        user = self.model(email=self.normalize_email(email).lower(), **extra_fields)
+        user = self.model(
+            email=self.normalize_email(email).lower(), **extra_fields,
+        )
         user.set_password(password)
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email: str, password: str | None = None, **extra_fields: Any) -> 'ClubUser':
+    def create_superuser(
+        self,
+        email: str,
+        password: str | None = None,
+        **extra_fields: Any,
+    ) -> 'ClubUser':
         extra_fields.setdefault('role', ClubUser.UserRole.OWNER)
         extra_fields.setdefault('is_superuser', True)
         extra_fields.setdefault('is_staff', True)
@@ -44,6 +59,7 @@ class CustomUserManager(BaseUserManager.from_queryset(ClubUserQuerySet)):  # typ
 
 class ClubUser(AbstractUser, AbstractBaseModel):
     """Custom user model that logs in by email and supports soft-delete."""
+
     class UserRole(TextChoices):
         ADMIN = "admin", _("Admin")
         GUEST = "guest", _("Guest")
@@ -51,10 +67,17 @@ class ClubUser(AbstractUser, AbstractBaseModel):
 
     username = None
     email = EmailField(unique=True, verbose_name=_('email'))
-    phone_number = CharField(max_length=20, blank=True, verbose_name=_('phone number'))
-    address = CharField(max_length=255, blank=True, verbose_name=_('address'))
+    phone_number = CharField(
+        max_length=20, blank=True, verbose_name=_('phone number'),
+    )
+    address = CharField(
+        max_length=255, blank=True, verbose_name=_('address'),
+    )
     preferred_language = CharField(
-        max_length=10, choices=settings.LANGUAGES, default='en', verbose_name=_('Preferred language'),
+        max_length=10,
+        choices=settings.LANGUAGES,
+        default='en',
+        verbose_name=_('Preferred language'),
     )
     role = CharField(
         max_length=10,
@@ -62,7 +85,9 @@ class ClubUser(AbstractUser, AbstractBaseModel):
         default=UserRole.GUEST,
         verbose_name=_('role'),
     )
-    is_email_verified = BooleanField(default=True, verbose_name=_("Email verified"))
+    is_email_verified = BooleanField(
+        default=True, verbose_name=_("Email verified"),
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["first_name", "last_name"]
